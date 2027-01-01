@@ -80,6 +80,7 @@ export async function updateCallRecord(
   const data: Prisma.CallUpdateInput = {};
   const input = parsed.data;
 
+  if (input.vapiCallId !== undefined) data.vapiCallId = input.vapiCallId;
   if (input.status !== undefined) data.status = input.status;
   if (input.intent !== undefined) data.intent = input.intent;
   if (input.resolutionStatus !== undefined)

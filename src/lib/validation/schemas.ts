@@ -63,6 +63,7 @@ export const createCallSchema = z.object({
 });
 
 export const updateCallSchema = z.object({
+  vapiCallId: z.string().trim().optional(),
   status: z.nativeEnum(CallStatus).optional(),
   intent: z.nativeEnum(CallIntent).optional(),
   resolutionStatus: z.nativeEnum(ResolutionStatus).optional(),

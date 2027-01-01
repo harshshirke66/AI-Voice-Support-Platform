@@ -327,18 +327,25 @@ export function useAriaVoiceCall() {
     });
 
     try {
-      if (config.assistantId) {
-        await vapi.start(config.assistantId, {
-          variableValues: {
-            tone: config.settings.tone,
-            language: config.settings.language,
-            replyLength: config.settings.replyLength,
-          },
+      const startedCall = config.assistantId
+        ? await vapi.start(config.assistantId, {
+            variableValues: {
+              tone: config.settings.tone,
+              language: config.settings.language,
+              replyLength: config.settings.replyLength,
+            },
+          })
+        : await vapi.start(
+            config.assistantConfig as Parameters<Vapi["start"]>[0]
+          );
+
+      const vapiCallId = (startedCall as { id?: string } | null | undefined)?.id;
+      if (vapiCallId && activeCallIdRef.current) {
+        void fetch(`/api/calls/${activeCallIdRef.current}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ vapiCallId }),
         });
-      } else {
-        await vapi.start(
-          config.assistantConfig as Parameters<Vapi["start"]>[0]
-        );
       }
     } catch (err) {
       const msg = await extractVapiErrorMessageAsync(err);
