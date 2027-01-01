@@ -19,6 +19,27 @@ interface VapiConfigResponse {
   assistantConfig: Record<string, unknown>;
 }
 
+function extractVapiErrorMessage(err: unknown): string {
+  if (err instanceof Error && err.message) return err.message;
+  if (typeof err === "string" && err.trim()) return err;
+  if (typeof err === "object" && err !== null) {
+    const obj = err as Record<string, unknown>;
+    if (typeof obj.errorMsg === "string" && obj.errorMsg) return obj.errorMsg;
+    if (typeof obj.message === "string" && obj.message) return obj.message;
+    if (typeof obj.error === "object" && obj.error !== null) {
+      const inner = obj.error as Record<string, unknown>;
+      if (typeof inner.message === "string" && inner.message) return inner.message;
+      if (Array.isArray(inner.message)) return inner.message.join("; ");
+    }
+    try {
+      return JSON.stringify(err);
+    } catch {
+      return "Voice provider connection error occurred.";
+    }
+  }
+  return "Voice provider connection error occurred.";
+}
+
 export function useAriaVoiceCall() {
   const {
     vapiInstance,
@@ -257,10 +278,7 @@ export function useAriaVoiceCall() {
 
     vapi.on("error", (err: unknown) => {
       console.error("Vapi error:", err);
-      const errMsg =
-        err instanceof Error
-          ? err.message
-          : "Voice provider connection error occurred.";
+      const errMsg = extractVapiErrorMessage(err);
       setErrorMessage(errMsg);
       setCallPhase("error");
       if (activeCallIdRef.current) {

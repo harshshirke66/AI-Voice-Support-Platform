@@ -3,8 +3,8 @@ export interface VoiceOption {
   label: string;
   accent: string;
   description: string;
-  vapiProvider: "deepgram";
-  vapiVoiceId: "asteria" | "luna" | "orion";
+  vapiProvider: "11labs";
+  vapiVoiceId: string;
   previewText: string;
 }
 
@@ -14,8 +14,8 @@ export const VOICE_OPTIONS: VoiceOption[] = [
     label: "Aria — Warm & Clear",
     accent: "Neutral / Multilingual",
     description: "Balanced, warm female concierge voice ideal for everyday support.",
-    vapiProvider: "deepgram",
-    vapiVoiceId: "asteria",
+    vapiProvider: "11labs",
+    vapiVoiceId: "EXAVITQu4vr4xnSDxMaL",
     previewText:
       "Namaste! I am Aria from Aura Skincare support. How can I help you with your order today?",
   },
@@ -24,8 +24,8 @@ export const VOICE_OPTIONS: VoiceOption[] = [
     label: "Aria — Calm & Formal",
     accent: "Crisp & Professional",
     description: "Composed, articulate voice suited for formal and escalation calls.",
-    vapiProvider: "deepgram",
-    vapiVoiceId: "luna",
+    vapiProvider: "11labs",
+    vapiVoiceId: "21m00Tcm4TlvDq8ikWAM",
     previewText:
       "Hello, thank you for calling Aura Skincare. Please share your order ID and the last four digits of your phone number.",
   },
@@ -34,8 +34,8 @@ export const VOICE_OPTIONS: VoiceOption[] = [
     label: "Arjun — Steady & Reassuring",
     accent: "Clear & Grounded",
     description: "Calm, reassuring male support voice for order tracking and assistance.",
-    vapiProvider: "deepgram",
-    vapiVoiceId: "orion",
+    vapiProvider: "11labs",
+    vapiVoiceId: "pNInz6obpgDQGcFmaJgB",
     previewText:
       "Hi there, welcome to Aura Skincare support. Let me check your order status right away.",
   },

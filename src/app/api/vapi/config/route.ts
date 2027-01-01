@@ -144,7 +144,8 @@ export async function GET(req: NextRequest) {
       voice: {
         provider: voice.vapiProvider,
         voiceId: voice.vapiVoiceId,
-        speed: settings.speed,
+        model: "eleven_flash_v2_5",
+        speed: Math.min(1.2, Math.max(0.7, settings.speed)),
       },
       silenceTimeoutSeconds: 20,
       responseDelaySeconds: 0.4,
