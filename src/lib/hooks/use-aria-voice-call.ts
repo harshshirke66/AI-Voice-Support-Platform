@@ -292,6 +292,17 @@ export function useAriaVoiceCall() {
             latenciesRef.current.push(latencyMs);
           }
           userTurnEndedAtRef.current = null;
+
+          if (
+            /human\s+(specialist|representative|agent)\s+is\s+being\s+connected/i.test(
+              content
+            )
+          ) {
+            pendingHandoffEndRef.current = true;
+            setHandoffNotice(
+              "You have been connected to a human support specialist. Your conversation summary has been shared—no need to repeat your details."
+            );
+          }
         }
 
         addTranscriptItem({

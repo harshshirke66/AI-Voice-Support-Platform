@@ -150,6 +150,9 @@ export async function GET(req: NextRequest) {
       silenceTimeoutSeconds: 20,
       responseDelaySeconds: 0.4,
       numWordsToInterruptAssistant: 2,
+      endCallFunctionEnabled: true,
+      endCallMessage:
+        "Thank you for calling Aura Skincare. Have a great day!",
     };
 
     return NextResponse.json({
