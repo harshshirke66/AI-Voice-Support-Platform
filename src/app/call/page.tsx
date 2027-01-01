@@ -51,11 +51,8 @@ export default function CustomerCallPage() {
             </div>
             <div>
               <h1 className="text-base font-semibold tracking-tight text-[#FAFAFA]">
-                Aura Skincare Support
+                Aura Skincare
               </h1>
-              <p className="text-xs text-[#A1A1AA]">
-                Aria — Customer Support Voice Assistant
-              </p>
             </div>
           </div>
 
