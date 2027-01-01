@@ -19,7 +19,15 @@ interface VapiConfigResponse {
   assistantConfig: Record<string, unknown>;
 }
 
-function extractVapiErrorMessage(err: unknown): string {
+async function extractVapiErrorMessageAsync(err: unknown): Promise<string> {
+  if (typeof Response !== "undefined" && err instanceof Response) {
+    try {
+      const text = await err.text();
+      return `Vapi HTTP ${err.status} (${err.statusText}): ${text || "Request rejected"}`;
+    } catch {
+      return `Vapi HTTP ${err.status} (${err.statusText})`;
+    }
+  }
   if (err instanceof Error && err.message) return err.message;
   if (typeof err === "string" && err.trim()) return err;
   if (typeof err === "object" && err !== null) {
@@ -32,12 +40,13 @@ function extractVapiErrorMessage(err: unknown): string {
       if (Array.isArray(inner.message)) return inner.message.join("; ");
     }
     try {
-      return JSON.stringify(err);
+      const json = JSON.stringify(err);
+      if (json && json !== "{}") return json;
     } catch {
-      return "Voice provider connection error occurred.";
+      // ignore
     }
   }
-  return "Voice provider connection error occurred.";
+  return "Voice provider connection error occurred. Check browser Network tab for Vapi /call/web response.";
 }
 
 export function useAriaVoiceCall() {
@@ -50,6 +59,7 @@ export function useAriaVoiceCall() {
     transcript,
     lastLatencyMs,
     startedAtMs,
+    handoffNotice,
     setVapiInstance,
     setActiveCallDbId,
     setCallPhase,
@@ -57,6 +67,7 @@ export function useAriaVoiceCall() {
     setErrorMessage,
     setStartedAtMs,
     setLastLatencyMs,
+    setHandoffNotice,
     addTranscriptItem,
     resetSession,
   } = useVoiceSessionStore();
@@ -65,6 +76,7 @@ export function useAriaVoiceCall() {
   const userTurnEndedAtRef = useRef<number | null>(null);
   const activeCallIdRef = useRef<string | null>(null);
   const latenciesRef = useRef<number[]>([]);
+  const pendingHandoffEndRef = useRef<boolean>(false);
 
   useEffect(() => {
     activeCallIdRef.current = activeCallDbId;
@@ -137,9 +149,11 @@ export function useAriaVoiceCall() {
 
   const startCall = async () => {
     setErrorMessage(null);
+    setHandoffNotice(null);
     setCallPhase("connecting");
     latenciesRef.current = [];
     userTurnEndedAtRef.current = null;
+    pendingHandoffEndRef.current = false;
     setElapsedSec(0);
 
     try {
@@ -231,12 +245,35 @@ export function useAriaVoiceCall() {
     });
 
     vapi.on("speech-end", () => {
+      if (pendingHandoffEndRef.current) {
+        pendingHandoffEndRef.current = false;
+        setTimeout(() => {
+          try {
+            vapi.stop();
+          } catch {
+            // ignore
+          }
+        }, 1200);
+        return;
+      }
       setCallPhase("listening");
     });
 
     vapi.on("message", (rawMsg: unknown) => {
       if (typeof rawMsg !== "object" || rawMsg === null) return;
       const msg = rawMsg as Record<string, unknown>;
+
+      if (msg.type === "tool-calls") {
+        const list = (msg.toolCallList ?? msg.toolCalls) as
+          | Array<{ function?: { name?: string } }>
+          | undefined;
+        if (list?.some((t) => t.function?.name === "transfer_to_human")) {
+          pendingHandoffEndRef.current = true;
+          setHandoffNotice(
+            "You have been connected to a human support specialist. Your conversation summary has been shared—no need to repeat your details."
+          );
+        }
+      }
 
       if (msg.type === "transcript" && msg.transcriptType === "final") {
         const role = msg.role === "user" ? "USER" : "ASSISTANT";
@@ -277,15 +314,16 @@ export function useAriaVoiceCall() {
     });
 
     vapi.on("error", (err: unknown) => {
-      console.error("Vapi error:", err);
-      const errMsg = extractVapiErrorMessage(err);
-      setErrorMessage(errMsg);
-      setCallPhase("error");
-      if (activeCallIdRef.current) {
-        void finalizeCallRecord(activeCallIdRef.current, "FAILED");
-      }
-      setVapiInstance(null);
-      toast.error(errMsg);
+      void extractVapiErrorMessageAsync(err).then((errMsg) => {
+        console.warn("Vapi error:", errMsg);
+        setErrorMessage(errMsg);
+        setCallPhase("error");
+        if (activeCallIdRef.current) {
+          void finalizeCallRecord(activeCallIdRef.current, "FAILED");
+        }
+        setVapiInstance(null);
+        toast.error(errMsg);
+      });
     });
 
     try {
@@ -303,10 +341,7 @@ export function useAriaVoiceCall() {
         );
       }
     } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Unable to start Vapi voice session.";
+      const msg = await extractVapiErrorMessageAsync(err);
       setErrorMessage(msg);
       setCallPhase("error");
       setVapiInstance(null);
@@ -341,6 +376,7 @@ export function useAriaVoiceCall() {
     isCallActive,
     detectedLanguage,
     errorMessage,
+    handoffNotice,
     transcript,
     lastLatencyMs,
     elapsedSec,

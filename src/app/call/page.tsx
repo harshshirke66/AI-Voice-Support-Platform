@@ -32,6 +32,7 @@ export default function CustomerCallPage() {
     isCallActive,
     detectedLanguage,
     errorMessage,
+    handoffNotice,
     transcript,
     elapsedSec,
     startCall,
@@ -118,6 +119,18 @@ export default function CustomerCallPage() {
                 </p>
               </div>
             </div>
+
+            {handoffNotice && (
+              <div className="flex items-start gap-3 rounded-lg border border-[#24C6A5]/40 bg-[#24C6A5]/10 p-3.5 text-xs text-[#F0F5F5]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#24C6A5] mt-0.5" />
+                <div className="space-y-1">
+                  <p className="font-medium text-[#24C6A5]">
+                    Human Support Handoff Created
+                  </p>
+                  <p className="text-[#A6B5BC]">{handoffNotice}</p>
+                </div>
+              </div>
+            )}
 
             {errorMessage && (
               <div className="flex items-start gap-3 rounded-lg border border-[#E05252]/40 bg-[#E05252]/10 p-3.5 text-xs text-[#F0F5F5]">

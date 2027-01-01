@@ -36,6 +36,7 @@ interface VoiceSessionStore {
   transcript: LiveTranscriptItem[];
   lastLatencyMs: number | null;
   startedAtMs: number | null;
+  handoffNotice: string | null;
   setVapiInstance: (instance: Vapi | null) => void;
   setActiveCallDbId: (id: string | null) => void;
   setCallPhase: (phase: CallPhase) => void;
@@ -43,6 +44,7 @@ interface VoiceSessionStore {
   setErrorMessage: (msg: string | null) => void;
   setStartedAtMs: (ms: number | null) => void;
   setLastLatencyMs: (ms: number | null) => void;
+  setHandoffNotice: (notice: string | null) => void;
   addTranscriptItem: (item: LiveTranscriptItem) => void;
   resetSession: () => void;
 }
@@ -56,6 +58,7 @@ export const useVoiceSessionStore = create<VoiceSessionStore>((set) => ({
   transcript: [],
   lastLatencyMs: null,
   startedAtMs: null,
+  handoffNotice: null,
   setVapiInstance: (vapiInstance) => set({ vapiInstance }),
   setActiveCallDbId: (activeCallDbId) => set({ activeCallDbId }),
   setCallPhase: (callPhase) => set({ callPhase }),
@@ -63,6 +66,7 @@ export const useVoiceSessionStore = create<VoiceSessionStore>((set) => ({
   setErrorMessage: (errorMessage) => set({ errorMessage }),
   setStartedAtMs: (startedAtMs) => set({ startedAtMs }),
   setLastLatencyMs: (lastLatencyMs) => set({ lastLatencyMs }),
+  setHandoffNotice: (handoffNotice) => set({ handoffNotice }),
   addTranscriptItem: (item) =>
     set((state) => ({
       transcript: [...state.transcript, item],
@@ -75,5 +79,6 @@ export const useVoiceSessionStore = create<VoiceSessionStore>((set) => ({
       transcript: [],
       lastLatencyMs: null,
       startedAtMs: null,
+      handoffNotice: null,
     }),
 }));
