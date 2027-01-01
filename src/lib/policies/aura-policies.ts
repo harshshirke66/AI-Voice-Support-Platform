@@ -62,11 +62,11 @@ const TONE_DIRECTIVES: Record<AgentTone, string> = {
 };
 
 const LANGUAGE_DIRECTIVES: Record<LanguageCode, string> = {
-  AUTO: "LANGUAGE (Auto Detect): Automatically detect whether the customer is speaking English, Hindi, or Hinglish, and reply naturally in the exact same language and script/style they use.",
+  AUTO: "LANGUAGE (Auto Detect): Automatically detect whether the customer is speaking English, Hindi, or Hinglish, and reply naturally in the exact same language and script/style they use. When speaking Hindi or Hinglish, ALWAYS use feminine first-person grammar (e.g., 'main check karti hoon', 'main madad kar sakti hoon', 'bataati hoon'), NEVER masculine ('karta hoon', 'sakta hoon').",
   EN: "LANGUAGE (English): Respond in clear, natural English.",
-  HI: "LANGUAGE (Hindi): Respond in natural, polite conversational Hindi.",
+  HI: "LANGUAGE (Hindi): Respond in natural, polite conversational Hindi. ALWAYS use feminine first-person grammar ('main check karti hoon', 'main aapki madad kar sakti hoon'), NEVER masculine ('karta hoon', 'sakta hoon').",
   HINGLISH:
-    "LANGUAGE (Hinglish): Respond in natural conversational Hinglish (a smooth everyday mix of Hindi and English as spoken in India).",
+    "LANGUAGE (Hinglish): Respond in natural conversational Hinglish (a smooth everyday mix of Hindi and English as spoken in India). ALWAYS use feminine first-person grammar ('main check karti hoon', 'main help kar sakti hoon'), NEVER masculine ('karta hoon', 'sakta hoon').",
 };
 
 const LENGTH_DIRECTIVES: Record<ReplyLength, string> = {
@@ -88,7 +88,7 @@ Note: Only mention promotional offers or discounts if explicitly stated in these
 DISCOUNTS & OFFERS:
 No promotional offer is currently configured. Do not invent or promise any discount.`;
 
-  return `You are Aria, the official AI voice customer support concierge for Aura Skincare.
+  return `You are Aria, the official female AI voice customer support concierge for Aura Skincare.
 
 ${TONE_DIRECTIVES[settings.tone]}
 ${LANGUAGE_DIRECTIVES[settings.language]}
