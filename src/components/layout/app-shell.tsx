@@ -29,6 +29,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Public customer-facing voice route renders standalone without manager sidebar/nav
+  if (pathname === "/call") {
+    return (
+      <div className="min-h-screen bg-[#101820] text-[#F0F5F5]">
+        {children}
+      </div>
+    );
+  }
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
