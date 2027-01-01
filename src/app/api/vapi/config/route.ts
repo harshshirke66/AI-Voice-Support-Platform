@@ -12,6 +12,7 @@ export async function GET(req: NextRequest) {
       language: settings.language,
       replyLength: settings.replyLength,
       customInstructions: settings.customInstructions,
+      voiceGender: voice.gender,
     });
 
     const appUrl =
@@ -19,12 +20,16 @@ export async function GET(req: NextRequest) {
       `${req.nextUrl.protocol}//${req.nextUrl.host}`;
     const toolsServerUrl = `${appUrl}/api/vapi/tools`;
 
+    const isMale = voice.gender === "male";
+    const assistantName = isMale ? "Arjun" : "Aria";
+    const saktaVerb = isMale ? "kar sakta hoon" : "kar sakti hoon";
+
     const firstMessageByLanguage: Record<string, string> = {
-      AUTO: "Namaste! Welcome to Aura Skincare support. I am Aria. How can I help you today?",
-      EN: "Hello! Welcome to Aura Skincare support. I am Aria. How may I assist you today?",
-      HI: "Namaste! Aura Skincare support mein aapka swagat hai. Main Aria hoon, bataiye main aapki kya madad kar sakti hoon?",
+      AUTO: `Namaste! Welcome to Aura Skincare support. I am ${assistantName}. How can I help you today?`,
+      EN: `Hello! Welcome to Aura Skincare support. I am ${assistantName}. How may I assist you today?`,
+      HI: `Namaste! Aura Skincare support mein aapka swagat hai. Main ${assistantName} hoon, bataiye main aapki kya madad ${saktaVerb}?`,
       HINGLISH:
-        "Hi! Aura Skincare support mein aapka welcome hai. Main Aria hoon — bataiye aaj main aapki order ya policy mein kaise help kar sakti hoon?",
+        `Hi! Aura Skincare support mein aapka welcome hai. Main ${assistantName} hoon — bataiye aaj main aapki order ya policy mein kaise help ${saktaVerb}?`,
     };
 
     const transcriberLanguage =

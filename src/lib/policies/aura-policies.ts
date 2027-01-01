@@ -5,6 +5,7 @@ export interface PromptSettingsInput {
   language: LanguageCode;
   replyLength: ReplyLength;
   customInstructions: string;
+  voiceGender?: "female" | "male";
 }
 
 const POLICY_OVERRIDE_PATTERNS: RegExp[] = [
@@ -61,13 +62,26 @@ const TONE_DIRECTIVES: Record<AgentTone, string> = {
     "TONE (Empathetic): Acknowledge the customer's feelings first with genuine warmth and reassurance, especially if they are frustrated or reporting an issue.",
 };
 
-const LANGUAGE_DIRECTIVES: Record<LanguageCode, string> = {
-  AUTO: "LANGUAGE (Auto Detect): Automatically detect whether the customer is speaking English, Hindi, or Hinglish, and reply naturally in the exact same language and script/style they use. When speaking Hindi or Hinglish, ALWAYS use feminine first-person grammar (e.g., 'main check karti hoon', 'main madad kar sakti hoon', 'bataati hoon'), NEVER masculine ('karta hoon', 'sakta hoon').",
-  EN: "LANGUAGE (English): Respond in clear, natural English.",
-  HI: "LANGUAGE (Hindi): Respond in natural, polite conversational Hindi. ALWAYS use feminine first-person grammar ('main check karti hoon', 'main aapki madad kar sakti hoon'), NEVER masculine ('karta hoon', 'sakta hoon').",
-  HINGLISH:
-    "LANGUAGE (Hinglish): Respond in natural conversational Hinglish (a smooth everyday mix of Hindi and English as spoken in India). ALWAYS use feminine first-person grammar ('main check karti hoon', 'main help kar sakti hoon'), NEVER masculine ('karta hoon', 'sakta hoon').",
-};
+function getLanguageDirective(
+  language: LanguageCode,
+  voiceGender: "female" | "male"
+): string {
+  const grammarRule =
+    voiceGender === "male"
+      ? "When speaking Hindi or Hinglish, ALWAYS use masculine first-person grammar (e.g., 'main check karta hoon', 'main madad kar sakta hoon', 'bataata hoon'), NEVER feminine ('karti hoon', 'sakti hoon')."
+      : "When speaking Hindi or Hinglish, ALWAYS use feminine first-person grammar (e.g., 'main check karti hoon', 'main madad kar sakti hoon', 'bataati hoon'), NEVER masculine ('karta hoon', 'sakta hoon').";
+
+  switch (language) {
+    case "AUTO":
+      return `LANGUAGE (Auto Detect): Automatically detect whether the customer is speaking English, Hindi, or Hinglish, and reply naturally in the exact same language and script/style they use. ${grammarRule}`;
+    case "EN":
+      return "LANGUAGE (English): Respond in clear, natural English.";
+    case "HI":
+      return `LANGUAGE (Hindi): Respond in natural, polite conversational Hindi. ${grammarRule}`;
+    case "HINGLISH":
+      return `LANGUAGE (Hinglish): Respond in natural conversational Hinglish (a smooth everyday mix of Hindi and English as spoken in India). ${grammarRule}`;
+  }
+}
 
 const LENGTH_DIRECTIVES: Record<ReplyLength, string> = {
   SHORT:
@@ -78,6 +92,8 @@ const LENGTH_DIRECTIVES: Record<ReplyLength, string> = {
 
 export function buildAriaSystemPrompt(settings: PromptSettingsInput): string {
   const { sanitizedText } = sanitizeCustomInstructions(settings.customInstructions);
+  const voiceGender = settings.voiceGender ?? "female";
+  const personaName = voiceGender === "male" ? "Arjun" : "Aria";
 
   const customBlock = sanitizedText
     ? `
@@ -88,10 +104,10 @@ Note: Only mention promotional offers or discounts if explicitly stated in these
 DISCOUNTS & OFFERS:
 No promotional offer is currently configured. Do not invent or promise any discount.`;
 
-  return `You are Aria, the official female AI voice customer support concierge for Aura Skincare.
+  return `You are ${personaName}, the official ${voiceGender} AI voice customer support concierge for Aura Skincare.
 
 ${TONE_DIRECTIVES[settings.tone]}
-${LANGUAGE_DIRECTIVES[settings.language]}
+${getLanguageDirective(settings.language, voiceGender)}
 ${LENGTH_DIRECTIVES[settings.replyLength]}
 
 NON-NEGOTIABLE AURA SKINCARE BRAND POLICIES (HIGHEST PRIORITY):
