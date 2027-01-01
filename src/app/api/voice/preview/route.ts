@@ -23,6 +23,8 @@ export async function POST(req: NextRequest) {
       mode: "browser-tts",
       text: voice.previewText,
       speed: parsed.data.speed,
+      gender: voice.gender,
+      pitch: voice.pitch,
       voiceLabel: voice.label,
     });
   } catch (error) {

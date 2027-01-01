@@ -229,6 +229,8 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
         mode?: string;
         text?: string;
         speed?: number;
+        gender?: "female" | "male";
+        pitch?: number;
       };
 
       if (
@@ -239,6 +241,27 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
       ) {
         const utterance = new SpeechSynthesisUtterance(data.text);
         utterance.rate = data.speed ?? settings.speed;
+        utterance.pitch = data.pitch ?? 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const femalePattern =
+          /female|zira|heera|neerja|aria|jenny|sonia|samantha|victoria|karen|moira|tessa|hazel|susan|eva/i;
+        const malePattern =
+          /male|david|prabhat|ravi|mark|guy|ryan|daniel|george|alex|fred/i;
+
+        const matchedVoice =
+          data.gender === "male"
+            ? voices.find(
+                (v) => v.lang.startsWith("en") && malePattern.test(v.name)
+              ) ?? voices.find((v) => malePattern.test(v.name))
+            : voices.find(
+                (v) => v.lang.startsWith("en") && femalePattern.test(v.name)
+              ) ?? voices.find((v) => femalePattern.test(v.name));
+
+        if (matchedVoice) {
+          utterance.voice = matchedVoice;
+        }
+
         utterance.onend = () => setPreviewingVoiceId(null);
         utterance.onerror = () => setPreviewingVoiceId(null);
         window.speechSynthesis.speak(utterance);

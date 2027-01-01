@@ -1,6 +1,8 @@
 export interface VoiceOption {
   id: string;
   label: string;
+  gender: "female" | "male";
+  pitch: number;
   accent: string;
   description: string;
   vapiProvider: "11labs";
@@ -12,6 +14,8 @@ export const VOICE_OPTIONS: VoiceOption[] = [
   {
     id: "sarah",
     label: "Aria — Warm & Clear",
+    gender: "female",
+    pitch: 1.08,
     accent: "Neutral / Multilingual",
     description: "Balanced, warm female concierge voice ideal for everyday support.",
     vapiProvider: "11labs",
@@ -22,8 +26,10 @@ export const VOICE_OPTIONS: VoiceOption[] = [
   {
     id: "rachel",
     label: "Aria — Calm & Formal",
+    gender: "female",
+    pitch: 0.98,
     accent: "Crisp & Professional",
-    description: "Composed, articulate voice suited for formal and escalation calls.",
+    description: "Composed, articulate female voice suited for formal and escalation calls.",
     vapiProvider: "11labs",
     vapiVoiceId: "21m00Tcm4TlvDq8ikWAM",
     previewText:
@@ -32,6 +38,8 @@ export const VOICE_OPTIONS: VoiceOption[] = [
   {
     id: "adam",
     label: "Arjun — Steady & Reassuring",
+    gender: "male",
+    pitch: 0.88,
     accent: "Clear & Grounded",
     description: "Calm, reassuring male support voice for order tracking and assistance.",
     vapiProvider: "11labs",
