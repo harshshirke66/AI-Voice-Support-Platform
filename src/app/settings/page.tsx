@@ -11,7 +11,7 @@ export default function SettingsPage() {
           Tune Aria&apos;s speaking speed, voice profile, tone, language mode, and promotional instructions.
         </p>
       </div>
-      <div className="max-w-3xl">
+      <div className="w-full">
         <VoiceControlPanel />
       </div>
     </div>
