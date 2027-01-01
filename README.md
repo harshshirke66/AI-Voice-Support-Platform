@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ARIA: Intelligent AI Voice Support Platform" width="100%">
+<img src="public/banner.svg" alt="ARIA: Intelligent AI Voice Support Platform" width="100%">
 
 <br>
 
@@ -19,7 +19,6 @@
 [Architecture](#architecture) &nbsp;•&nbsp;
 [Tech Stack](#tech-stack) &nbsp;•&nbsp;
 [Getting Started](#getting-started) &nbsp;•&nbsp;
-[Testing](#testing-and-verification) &nbsp;•&nbsp;
 [Limitations](#known-limitations)
 
 </div>
@@ -426,9 +425,6 @@ GROQ_API_KEY="YOUR_GROQ_API_KEY"
 NEXT_PUBLIC_APP_URL="YOUR_PUBLIC_APPLICATION_URL"
 ```
 
-> [!WARNING]
-> Never commit `.env` or expose private API keys in browser code.
-
 ### 4. Initialize the database
 
 ```bash
@@ -450,39 +446,6 @@ npm run dev
 
 > [!NOTE]
 > Vapi cloud tool webhooks cannot directly reach localhost. Use a publicly accessible HTTPS deployment or an ngrok tunnel for end-to-end voice tool execution.
-
----
-
-## Testing and Verification
-
-```bash
-npm run typecheck          # TypeScript validation
-npm run lint               # ESLint
-npm test                   # Unit tests
-npx next build --webpack   # Production build
-```
-
-<details>
-<summary><b>Critical scenarios to verify</b></summary>
-
-<br>
-
-- [ ] Successful customer verification
-- [ ] Incorrect phone digits rejection
-- [ ] Unknown order handling
-- [ ] Successful Processing-order cancellation
-- [ ] Cancellation rejection for Shipped orders
-- [ ] Cancellation rejection for Out for Delivery orders
-- [ ] Explicit cancellation confirmation
-- [ ] Brand policy enforcement
-- [ ] Human handoff creation
-- [ ] Call transcript persistence
-- [ ] Voice configuration persistence
-- [ ] Database reset functionality
-
-</details>
-
-Run actual browser-based voice tests separately to verify microphone access, multilingual behaviour, interruptions, and provider integration.
 
 ---
 
@@ -528,9 +491,8 @@ Full Stack Developer | AI/ML Engineer
 
 [GitHub](https://github.com/YOUR_GITHUB_USERNAME) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/)
 
-<br>
+<br><br>
 
-**ARIA — Making customer support more intelligent, one conversation at a time.**<br>
-<sub>Built with precision, powered by AI.</sub>
+<img src="public/footer.svg" alt="ARIA — Aura Skincare AI Voice Support" width="100%">
 
 </div>
