@@ -99,7 +99,7 @@ export function VoiceTranscriptCard({
         </div>
       </CardHeader>
       <CardContent>
-        <div className="h-[360px] overflow-y-auto rounded-lg border border-[#27272A] bg-[#09090B] p-4">
+        <div className="h-[300px] sm:h-[380px] overflow-y-auto rounded-lg border border-[#27272A] bg-[#09090B] p-3 sm:p-4">
           {groupedMessages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center px-4">
               <Mic className="h-6 w-6 text-[#71717A]" />

@@ -96,7 +96,7 @@ export default function LiveVoiceAgentPage() {
             </CardHeader>
 
             <CardContent className="space-y-5">
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-3">
                   <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
                     <Globe className="h-3.5 w-3.5 text-[#FAFAFA]" />
@@ -115,7 +115,7 @@ export default function LiveVoiceAgentPage() {
                     {lastLatencyMs !== null ? `${lastLatencyMs} ms` : "—"}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-3">
+                <div className="col-span-2 sm:col-span-1 rounded-lg border border-[#27272A] bg-[#09090B] p-3">
                   <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
                     <Radio className="h-3.5 w-3.5 text-[#FAFAFA]" />
                     Duration

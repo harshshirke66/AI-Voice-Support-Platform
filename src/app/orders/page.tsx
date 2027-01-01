@@ -136,8 +136,44 @@ export default function OrdersPage() {
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+            <div className="space-y-3">
+              {/* Mobile Card View */}
+              <div className="space-y-3 md:hidden">
+                {orders.map((o) => (
+                  <div
+                    key={o.id}
+                    className="rounded-lg border border-[#27272A] bg-[#09090B] p-3.5 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-[#FAFAFA]">
+                        {o.orderId}
+                      </span>
+                      <Badge variant={statusBadgeVariant(o.status)}>
+                        {o.status.replaceAll("_", " ")}
+                      </Badge>
+                    </div>
+                    <div className="text-sm font-medium text-[#FAFAFA]">
+                      {o.customerName}{" "}
+                      <span className="font-mono text-xs text-[#A1A1AA]">
+                        (•••• {o.phoneLastFour})
+                      </span>
+                    </div>
+                    <div className="text-xs text-[#A1A1AA]">{o.itemName}</div>
+                    <div className="flex items-center justify-between pt-1 border-t border-[#27272A]/70 text-xs">
+                      <span className="text-[#FAFAFA]">
+                        {formatCurrencyInr(o.valueInr)} • {o.paymentMethod}
+                      </span>
+                      <span className="text-[#71717A]">
+                        {o.deliveryEstimate ?? "—"}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-[#27272A] text-xs text-[#A1A1AA]">
                     <th className="pb-3 font-medium">Order ID</th>
@@ -187,6 +223,7 @@ export default function OrdersPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
             </div>
           )}
         </CardContent>

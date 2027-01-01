@@ -550,12 +550,13 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
           </div>
 
           {/* Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#27272A]">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#27272A]">
             <Button
               type="button"
               variant="outline"
               onClick={handleReset}
               disabled={resetting || saving}
+              className="w-full sm:w-auto"
             >
               {resetting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -569,6 +570,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
               type="button"
               onClick={handleSave}
               disabled={saving || resetting}
+              className="w-full sm:w-auto"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

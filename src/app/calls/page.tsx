@@ -222,8 +222,60 @@ export default function CallHistoryPage() {
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+            <div className="space-y-3">
+              {/* Mobile Card View */}
+              <div className="space-y-3 md:hidden">
+                {calls.map((call) => (
+                  <div
+                    key={call.id}
+                    className="rounded-lg border border-[#27272A] bg-[#09090B] p-3.5 space-y-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-mono text-xs text-[#FAFAFA]">
+                          {call.id.slice(0, 12)}...
+                        </div>
+                        <div className="text-[11px] text-[#A1A1AA]">
+                          {formatDateTime(call.createdAt)}
+                        </div>
+                      </div>
+                      <Badge
+                        variant={getResolutionVariant(call.resolutionStatus)}
+                      >
+                        {call.resolutionStatus.replaceAll("_", " ")}
+                      </Badge>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <Badge variant="secondary">
+                        {call.intent.replaceAll("_", " ")}
+                      </Badge>
+                      <span className="text-[#A1A1AA]">{call.language}</span>
+                      {call.orderCode && (
+                        <span className="font-mono text-[#FAFAFA]">
+                          • {call.orderCode}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between pt-1 border-t border-[#27272A]/70 text-xs">
+                      <span className="font-mono text-[#71717A]">
+                        {formatDuration(call.durationSeconds)}
+                        {call.avgLatencyMs ? ` • ${call.avgLatencyMs}ms` : ""}
+                      </span>
+                      <Link
+                        href={`/calls/${call.id}`}
+                        className="inline-flex items-center gap-1 font-medium text-[#FAFAFA] hover:underline"
+                      >
+                        Inspect
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table View */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b border-[#27272A] text-xs text-[#A1A1AA]">
                     <th className="pb-3 font-medium">Call / Date</th>
@@ -300,6 +352,7 @@ export default function CallHistoryPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
             </div>
           )}
 

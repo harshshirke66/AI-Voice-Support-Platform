@@ -150,7 +150,7 @@ export default function HandoffsPage() {
                   </CardDescription>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 w-full sm:w-auto">
                   <Select
                     value={h.status}
                     disabled={updatingId === h.id}
@@ -160,7 +160,7 @@ export default function HandoffsPage() {
                         e.target.value as HandoffItem["status"]
                       )
                     }
-                    className="w-40"
+                    className="w-full sm:w-44"
                     aria-label="Update handoff status"
                   >
                     <option value="OPEN">Open</option>

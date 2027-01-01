@@ -44,7 +44,7 @@ export default function CustomerCallPage() {
   return (
     <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] flex flex-col">
       <header className="border-b border-[#27272A] bg-[#111114]">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FAFAFA] text-[#09090B] text-sm font-bold">
               A
@@ -71,7 +71,7 @@ export default function CustomerCallPage() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 space-y-6">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-5 sm:py-8 sm:px-6 space-y-5 sm:space-y-6">
         <Card>
           <CardHeader>
             <CardTitle className="text-lg">Speak with Aria</CardTitle>
