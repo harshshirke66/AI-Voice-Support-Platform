@@ -25,6 +25,7 @@ import {
   YAxis,
   Tooltip,
   CartesianGrid,
+  Legend,
 } from "recharts";
 import {
   Card,
@@ -51,7 +52,7 @@ interface AnalyticsData {
   callsOverTime: Array<{ date: string; calls: number; resolved: number }>;
 }
 
-const PIE_COLORS = ["#FAFAFA", "#A1A1AA", "#F59E0B", "#A1A1AA"];
+const PIE_COLORS = ["#3B82F6", "#10B981", "#F59E0B", "#8B5CF6"];
 
 export default function OverviewDashboardPage() {
   const [data, setData] = useState<AnalyticsData | null>(null);
@@ -257,19 +258,20 @@ export default function OverviewDashboardPage() {
                     <Area
                       type="monotone"
                       dataKey="calls"
-                      stroke="#FAFAFA"
-                      fill="#FAFAFA"
+                      stroke="#3B82F6"
+                      fill="#3B82F6"
                       fillOpacity={0.2}
                       name="Total Calls"
                     />
                     <Area
                       type="monotone"
                       dataKey="resolved"
-                      stroke="#A1A1AA"
-                      fill="#A1A1AA"
-                      fillOpacity={0.15}
+                      stroke="#10B981"
+                      fill="#10B981"
+                      fillOpacity={0.18}
                       name="Resolved"
                     />
+                    <Legend wrapperStyle={{ fontSize: "12px", color: "#A1A1AA" }} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -322,6 +324,7 @@ export default function OverviewDashboardPage() {
                         color: "#FAFAFA",
                       }}
                     />
+                    <Legend wrapperStyle={{ fontSize: "12px", color: "#A1A1AA" }} />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
@@ -359,7 +362,7 @@ export default function OverviewDashboardPage() {
                     />
                     <Bar
                       dataKey="count"
-                      fill="#FAFAFA"
+                      fill="#3B82F6"
                       radius={[6, 6, 0, 0]}
                       name="Calls"
                     />
