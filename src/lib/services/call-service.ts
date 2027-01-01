@@ -96,7 +96,27 @@ export async function updateCallRecord(
   if (input.avgLatencyMs !== undefined) data.avgLatencyMs = input.avgLatencyMs;
   if (input.durationSeconds !== undefined)
     data.durationSeconds = input.durationSeconds;
-  if (input.endedAt !== undefined) data.endedAt = new Date(input.endedAt);
+  if (input.endedAt !== undefined) {
+    data.endedAt = new Date(input.endedAt);
+
+    if (input.intent === undefined || input.sentiment === undefined) {
+      const existing = await db.call.findUnique({
+        where: { id: callId },
+        include: { transcripts: { select: { role: true, content: true } } },
+      });
+      if (existing) {
+        if (input.intent === undefined && existing.intent === CallIntent.UNKNOWN) {
+          data.intent = inferIntentFromTranscript(
+            existing.transcripts,
+            existing.toolsUsed
+          );
+        }
+        if (input.sentiment === undefined) {
+          data.sentiment = inferSentimentFromTranscript(existing.transcripts);
+        }
+      }
+    }
+  }
 
   const call = await db.call.update({
     where: { id: callId },

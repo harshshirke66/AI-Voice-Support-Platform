@@ -354,6 +354,7 @@ export default function OverviewDashboardPage() {
                     <XAxis dataKey="label" stroke="#A1A1AA" fontSize={12} />
                     <YAxis stroke="#A1A1AA" fontSize={12} allowDecimals={false} />
                     <Tooltip
+                      cursor={{ fill: "rgba(255, 255, 255, 0.04)" }}
                       contentStyle={{
                         backgroundColor: "#111114",
                         borderColor: "#27272A",
@@ -364,6 +365,7 @@ export default function OverviewDashboardPage() {
                       dataKey="count"
                       fill="#3B82F6"
                       radius={[6, 6, 0, 0]}
+                      maxBarSize={52}
                       name="Calls"
                     />
                   </BarChart>
