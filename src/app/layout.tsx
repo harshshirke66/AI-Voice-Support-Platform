@@ -31,7 +31,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-[#101820] text-[#F0F5F5]">
+      <body className="min-h-full bg-[#09090B] text-[#FAFAFA]">
         <Suspense fallback={null}>
           <AppShell>{children}</AppShell>
         </Suspense>
@@ -40,9 +40,9 @@ export default function RootLayout({
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "#17232E",
-              border: "1px solid #283745",
-              color: "#F0F5F5",
+              background: "#111114",
+              border: "1px solid #27272A",
+              color: "#FAFAFA",
             },
           }}
         />

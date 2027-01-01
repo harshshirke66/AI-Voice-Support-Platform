@@ -89,10 +89,10 @@ export default function OrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#F0F5F5]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#FAFAFA]">
             Orders
           </h1>
-          <p className="mt-1 text-sm text-[#A6B5BC]">
+          <p className="mt-1 text-sm text-[#A1A1AA]">
             Aura Skincare order records used for voice verification and cancellation workflows.
           </p>
         </div>
@@ -126,12 +126,12 @@ export default function OrdersPage() {
               <Skeleton className="h-12 w-full" />
             </div>
           ) : orders.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#283745] bg-[#101820] py-14 text-center px-4">
-              <Package className="h-7 w-7 text-[#788890]" />
-              <p className="mt-2 text-sm font-medium text-[#F0F5F5]">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#27272A] bg-[#09090B] py-14 text-center px-4">
+              <Package className="h-7 w-7 text-[#71717A]" />
+              <p className="mt-2 text-sm font-medium text-[#FAFAFA]">
                 No orders found
               </p>
-              <p className="mt-1 text-xs text-[#A6B5BC]">
+              <p className="mt-1 text-xs text-[#A1A1AA]">
                 Click &ldquo;Reset Demo Data&rdquo; to seed the 6 sample Aura Skincare orders.
               </p>
             </div>
@@ -139,7 +139,7 @@ export default function OrdersPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#283745] text-xs text-[#A6B5BC]">
+                  <tr className="border-b border-[#27272A] text-xs text-[#A1A1AA]">
                     <th className="pb-3 font-medium">Order ID</th>
                     <th className="pb-3 font-medium">Customer</th>
                     <th className="pb-3 font-medium">Phone (Last 4)</th>
@@ -150,23 +150,23 @@ export default function OrdersPage() {
                     <th className="pb-3 font-medium">Updated</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#283745]">
+                <tbody className="divide-y divide-[#27272A]">
                   {orders.map((o) => (
                     <tr
                       key={o.id}
-                      className="hover:bg-[#202D38]/60 transition-colors"
+                      className="hover:bg-[#18181C]/60 transition-colors"
                     >
-                      <td className="py-3.5 pr-4 font-mono text-xs font-semibold text-[#F0F5F5]">
+                      <td className="py-3.5 pr-4 font-mono text-xs font-semibold text-[#FAFAFA]">
                         {o.orderId}
                       </td>
-                      <td className="py-3.5 pr-4 text-[#F0F5F5]">
+                      <td className="py-3.5 pr-4 text-[#FAFAFA]">
                         {o.customerName}
                       </td>
-                      <td className="py-3.5 pr-4 font-mono text-xs text-[#24C6A5]">
+                      <td className="py-3.5 pr-4 font-mono text-xs text-[#FAFAFA]">
                         •••• {o.phoneLastFour}
                       </td>
-                      <td className="py-3.5 pr-4 text-[#A6B5BC]">{o.itemName}</td>
-                      <td className="py-3.5 pr-4 text-xs text-[#F0F5F5]">
+                      <td className="py-3.5 pr-4 text-[#A1A1AA]">{o.itemName}</td>
+                      <td className="py-3.5 pr-4 text-xs text-[#FAFAFA]">
                         {formatCurrencyInr(o.valueInr)} • {o.paymentMethod}
                       </td>
                       <td className="py-3.5 pr-4">
@@ -174,13 +174,13 @@ export default function OrdersPage() {
                           {o.status.replaceAll("_", " ")}
                         </Badge>
                       </td>
-                      <td className="py-3.5 pr-4 text-xs text-[#A6B5BC]">
+                      <td className="py-3.5 pr-4 text-xs text-[#A1A1AA]">
                         <div>{o.courier ?? "Pending dispatch"}</div>
-                        <div className="text-[11px] text-[#788890]">
+                        <div className="text-[11px] text-[#71717A]">
                           {o.deliveryEstimate ?? "—"}
                         </div>
                       </td>
-                      <td className="py-3.5 text-xs text-[#788890]">
+                      <td className="py-3.5 text-xs text-[#71717A]">
                         {formatDateTime(o.updatedAt)}
                       </td>
                     </tr>

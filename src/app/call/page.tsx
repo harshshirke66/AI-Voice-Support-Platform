@@ -4,7 +4,6 @@ import React from "react";
 import {
   Mic,
   PhoneOff,
-  Sparkles,
   AlertTriangle,
   Globe,
   Clock,
@@ -43,20 +42,19 @@ export default function CustomerCallPage() {
   const phaseMeta = CALL_PHASE_META[callPhase];
 
   return (
-    <div className="min-h-screen bg-[#101820] text-[#F0F5F5] flex flex-col">
-      {/* Standalone Aura Skincare Customer Header — No Manager Sidebar or Nav */}
-      <header className="border-b border-[#283745] bg-[#17232E]">
+    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] flex flex-col">
+      <header className="border-b border-[#27272A] bg-[#111114]">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#24C6A5]/15 border border-[#24C6A5]/30 text-[#24C6A5]">
-              <Sparkles className="h-5 w-5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FAFAFA] text-[#09090B] text-sm font-bold">
+              A
             </div>
             <div>
-              <h1 className="text-base font-semibold tracking-tight text-[#F0F5F5]">
+              <h1 className="text-base font-semibold tracking-tight text-[#FAFAFA]">
                 Aura Skincare Support
               </h1>
-              <p className="text-xs text-[#A6B5BC]">
-                Aria — AI Customer Support Voice Assistant
+              <p className="text-xs text-[#A1A1AA]">
+                Aria — Customer Support Voice Assistant
               </p>
             </div>
           </div>
@@ -76,9 +74,7 @@ export default function CustomerCallPage() {
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">
-              Speak with Aria
-            </CardTitle>
+            <CardTitle className="text-lg">Speak with Aria</CardTitle>
             <CardDescription>
               Ask about your Aura Skincare order status, cancellations, shipping, returns, or product support in English, Hindi, or Hinglish.
             </CardDescription>
@@ -86,60 +82,60 @@ export default function CustomerCallPage() {
 
           <CardContent className="space-y-5">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="rounded-lg border border-[#283745] bg-[#101820] p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-[#A6B5BC]">
-                  <Globe className="h-3.5 w-3.5 text-[#24C6A5]" />
+              <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-3">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
+                  <Globe className="h-3.5 w-3.5 text-[#FAFAFA]" />
                   Language Support
                 </div>
-                <p className="mt-1 text-sm font-medium text-[#F0F5F5]">
+                <p className="mt-1 text-sm font-medium text-[#FAFAFA]">
                   {detectedLanguage === "AUTO"
                     ? "EN / HI / Hinglish"
                     : detectedLanguage}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-[#283745] bg-[#101820] p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-[#A6B5BC]">
-                  <Clock className="h-3.5 w-3.5 text-[#24C6A5]" />
+              <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-3">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
+                  <Clock className="h-3.5 w-3.5 text-[#FAFAFA]" />
                   Call Duration
                 </div>
-                <p className="mt-1 font-mono text-sm font-medium text-[#F0F5F5]">
+                <p className="mt-1 font-mono text-sm font-medium text-[#FAFAFA]">
                   {Math.floor(elapsedSec / 60)}:
                   {String(elapsedSec % 60).padStart(2, "0")}
                 </p>
               </div>
 
-              <div className="col-span-2 sm:col-span-1 rounded-lg border border-[#283745] bg-[#101820] p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-[#A6B5BC]">
-                  <ShieldCheck className="h-3.5 w-3.5 text-[#24C6A5]" />
+              <div className="col-span-2 sm:col-span-1 rounded-lg border border-[#27272A] bg-[#09090B] p-3">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#FAFAFA]" />
                   Verification
                 </div>
-                <p className="mt-1 text-xs text-[#A6B5BC]">
+                <p className="mt-1 text-xs text-[#A1A1AA]">
                   Keep Order ID &amp; last 4 phone digits handy
                 </p>
               </div>
             </div>
 
             {handoffNotice && (
-              <div className="flex items-start gap-3 rounded-lg border border-[#24C6A5]/40 bg-[#24C6A5]/10 p-3.5 text-xs text-[#F0F5F5]">
-                <ShieldCheck className="h-4 w-4 shrink-0 text-[#24C6A5] mt-0.5" />
+              <div className="flex items-start gap-3 rounded-lg border border-[#22C55E]/30 bg-[#22C55E]/10 p-3.5 text-xs text-[#FAFAFA]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#4ADE80] mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-medium text-[#24C6A5]">
+                  <p className="font-medium text-[#4ADE80]">
                     Human Support Handoff Created
                   </p>
-                  <p className="text-[#A6B5BC]">{handoffNotice}</p>
+                  <p className="text-[#A1A1AA]">{handoffNotice}</p>
                 </div>
               </div>
             )}
 
             {errorMessage && (
-              <div className="flex items-start gap-3 rounded-lg border border-[#E05252]/40 bg-[#E05252]/10 p-3.5 text-xs text-[#F0F5F5]">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-[#E05252] mt-0.5" />
+              <div className="flex items-start gap-3 rounded-lg border border-[#EF4444]/35 bg-[#EF4444]/10 p-3.5 text-xs text-[#FAFAFA]">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-[#F87171] mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-medium text-[#E05252]">
+                  <p className="font-medium text-[#F87171]">
                     Unable to Connect Call
                   </p>
-                  <p className="text-[#A6B5BC]">{errorMessage}</p>
+                  <p className="text-[#A1A1AA]">{errorMessage}</p>
                 </div>
               </div>
             )}

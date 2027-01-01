@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { Mic } from "lucide-react";
 import type { CallPhase, LiveTranscriptItem } from "@/lib/store/voice-session-store";
 import {
@@ -10,7 +10,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export const CALL_PHASE_META: Record<
@@ -19,40 +18,40 @@ export const CALL_PHASE_META: Record<
 > = {
   idle: {
     label: "Ready to Call",
-    colorClass: "text-[#A6B5BC] border-[#283745] bg-[#202D38]",
-    dotClass: "bg-[#788890]",
+    colorClass: "text-[#A1A1AA] border-[#27272A] bg-[#18181C]",
+    dotClass: "bg-[#71717A]",
   },
   connecting: {
     label: "Connecting...",
-    colorClass: "text-[#E5A93B] border-[#E5A93B]/30 bg-[#E5A93B]/15",
-    dotClass: "bg-[#E5A93B] animate-pulse",
+    colorClass: "text-[#FBBF24] border-[#F59E0B]/30 bg-[#F59E0B]/10",
+    dotClass: "bg-[#F59E0B] animate-pulse",
   },
   listening: {
     label: "Listening",
-    colorClass: "text-[#24C6A5] border-[#24C6A5]/30 bg-[#24C6A5]/15",
-    dotClass: "bg-[#24C6A5] animate-pulse",
+    colorClass: "text-[#4ADE80] border-[#22C55E]/30 bg-[#22C55E]/10",
+    dotClass: "bg-[#22C55E] animate-pulse",
   },
   thinking: {
     label: "Thinking...",
-    colorClass: "text-sky-300 border-sky-500/30 bg-sky-500/15",
-    dotClass: "bg-sky-400 animate-pulse",
+    colorClass: "text-[#FAFAFA] border-[#3F3F46] bg-[#18181C]",
+    dotClass: "bg-[#FAFAFA] animate-pulse",
   },
   speaking: {
     label: "Aria Speaking",
-    colorClass: "text-[#24C6A5] border-[#24C6A5]/40 bg-[#24C6A5]/20",
-    dotClass: "bg-[#24C6A5] animate-ping",
+    colorClass: "text-[#4ADE80] border-[#22C55E]/35 bg-[#22C55E]/15",
+    dotClass: "bg-[#22C55E] animate-ping",
   },
   error: {
     label: "Connection Error",
-    colorClass: "text-[#E05252] border-[#E05252]/30 bg-[#E05252]/15",
-    dotClass: "bg-[#E05252]",
+    colorClass: "text-[#F87171] border-[#EF4444]/30 bg-[#EF4444]/10",
+    dotClass: "bg-[#EF4444]",
   },
 };
 
 export function VoiceTranscriptCard({
   transcript,
   showLatency = true,
-  emptySubtitle = 'Click "Start Call with Aria" and grant microphone access to begin speaking.',
+  emptySubtitle = 'Click "Start Call" and grant microphone access to begin speaking.',
 }: {
   transcript: LiveTranscriptItem[];
   showLatency?: boolean;
@@ -60,68 +59,94 @@ export function VoiceTranscriptCard({
 }) {
   const transcriptEndRef = useRef<HTMLDivElement | null>(null);
 
+  // Merge consecutive chunks from the same speaker so the transcript reads cleanly
+  const groupedMessages = useMemo(() => {
+    const groups: LiveTranscriptItem[] = [];
+    for (const item of transcript) {
+      const prev = groups[groups.length - 1];
+      if (prev && prev.role === item.role) {
+        prev.content = `${prev.content} ${item.content}`.trim();
+        prev.timestamp = item.timestamp;
+        if (item.latencyMs !== undefined) {
+          prev.latencyMs = item.latencyMs;
+        }
+      } else {
+        groups.push({ ...item });
+      }
+    }
+    return groups;
+  }, [transcript]);
+
   useEffect(() => {
     transcriptEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [transcript]);
+  }, [groupedMessages]);
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Live Transcript</CardTitle>
-        <CardDescription>
-          Real-time conversation transcript between you and Aria.
-        </CardDescription>
+      <CardHeader className="pb-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle>Live Transcript</CardTitle>
+            <CardDescription>
+              Real-time conversation log between you and Aria.
+            </CardDescription>
+          </div>
+          {groupedMessages.length > 0 && (
+            <span className="text-xs font-mono text-[#71717A]">
+              {groupedMessages.length} {groupedMessages.length === 1 ? "turn" : "turns"}
+            </span>
+          )}
+        </div>
       </CardHeader>
       <CardContent>
-        {transcript.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#283745] bg-[#101820] py-12 text-center px-4">
-            <Mic className="h-7 w-7 text-[#788890]" />
-            <p className="mt-2 text-sm font-medium text-[#F0F5F5]">
-              No active conversation yet
-            </p>
-            <p className="mt-1 text-xs text-[#A6B5BC] max-w-sm">
-              {emptySubtitle}
-            </p>
-          </div>
-        ) : (
-          <div className="max-h-[420px] space-y-3 overflow-y-auto pr-1">
-            {transcript.map((item) => (
-              <div
-                key={item.id}
-                className={cn(
-                  "rounded-lg border p-3 text-sm",
-                  item.role === "USER"
-                    ? "border-[#283745] bg-[#202D38] ml-6"
-                    : "border-[#24C6A5]/25 bg-[#101820] mr-6"
-                )}
-              >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <Badge
-                    variant={item.role === "USER" ? "secondary" : "default"}
-                  >
-                    {item.role === "USER" ? "You" : "Aria"}
-                  </Badge>
-                  <div className="flex items-center gap-2 text-[11px] text-[#788890] font-mono">
-                    {showLatency && item.latencyMs !== undefined && (
-                      <span className="text-[#24C6A5]">
-                        {item.latencyMs}ms
-                      </span>
-                    )}
-                    <span>
-                      {new Date(item.timestamp).toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                        second: "2-digit",
-                      })}
+        <div className="h-[360px] overflow-y-auto rounded-lg border border-[#27272A] bg-[#09090B] p-4">
+          {groupedMessages.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center text-center px-4">
+              <Mic className="h-6 w-6 text-[#71717A]" />
+              <p className="mt-2.5 text-sm font-medium text-[#FAFAFA]">
+                No active conversation yet
+              </p>
+              <p className="mt-1 text-xs text-[#A1A1AA] max-w-sm">
+                {emptySubtitle}
+              </p>
+            </div>
+          ) : (
+            <div className="divide-y divide-[#27272A]/60">
+              {groupedMessages.map((item) => (
+                <div key={item.id} className="py-3 first:pt-0 last:pb-0">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span
+                      className={cn(
+                        "text-xs font-semibold tracking-wide",
+                        item.role === "USER" ? "text-[#A1A1AA]" : "text-[#FAFAFA]"
+                      )}
+                    >
+                      {item.role === "USER" ? "You" : "Aria"}
                     </span>
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-[#71717A]">
+                      {showLatency && item.latencyMs !== undefined && (
+                        <span className="text-[#4ADE80]">
+                          {item.latencyMs}ms
+                        </span>
+                      )}
+                      <span>
+                        {new Date(item.timestamp).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                          second: "2-digit",
+                        })}
+                      </span>
+                    </div>
                   </div>
+                  <p className="text-sm text-[#E4E4E7] leading-relaxed">
+                    {item.content}
+                  </p>
                 </div>
-                <p className="text-[#F0F5F5] leading-relaxed">{item.content}</p>
-              </div>
-            ))}
-            <div ref={transcriptEndRef} />
-          </div>
-        )}
+              ))}
+              <div ref={transcriptEndRef} />
+            </div>
+          )}
+        </div>
       </CardContent>
     </Card>
   );

@@ -5,7 +5,6 @@ import {
   Mic,
   PhoneOff,
   Radio,
-  Sparkles,
   AlertTriangle,
   Clock,
   Globe,
@@ -50,10 +49,10 @@ export default function LiveVoiceAgentPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#F0F5F5]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#FAFAFA]">
             Live AI Voice Agent
           </h1>
-          <p className="mt-1 text-sm text-[#A6B5BC]">
+          <p className="mt-1 text-sm text-[#A1A1AA]">
             Speak naturally with Aria in English, Hindi, or Hinglish with real-time tool execution.
           </p>
         </div>
@@ -74,8 +73,8 @@ export default function LiveVoiceAgentPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#24C6A5]/15 border border-[#24C6A5]/30 text-[#24C6A5]">
-                  <Sparkles className="h-5 w-5" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#18181C] border border-[#27272A] text-[#FAFAFA]">
+                  <Mic className="h-4 w-4" />
                 </div>
                 <div>
                   <CardTitle className="text-base">Aria Voice Console</CardTitle>
@@ -98,30 +97,30 @@ export default function LiveVoiceAgentPage() {
 
             <CardContent className="space-y-5">
               <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-lg border border-[#283745] bg-[#101820] p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#A6B5BC]">
-                    <Globe className="h-3.5 w-3.5 text-[#24C6A5]" />
+                <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
+                    <Globe className="h-3.5 w-3.5 text-[#FAFAFA]" />
                     Language
                   </div>
-                  <p className="mt-1 text-sm font-medium text-[#F0F5F5]">
+                  <p className="mt-1 text-sm font-medium text-[#FAFAFA]">
                     {detectedLanguage}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#283745] bg-[#101820] p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#A6B5BC]">
-                    <Clock className="h-3.5 w-3.5 text-[#24C6A5]" />
+                <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
+                    <Clock className="h-3.5 w-3.5 text-[#FAFAFA]" />
                     Last Latency
                   </div>
-                  <p className="mt-1 font-mono text-sm font-medium text-[#F0F5F5]">
+                  <p className="mt-1 font-mono text-sm font-medium text-[#FAFAFA]">
                     {lastLatencyMs !== null ? `${lastLatencyMs} ms` : "—"}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#283745] bg-[#101820] p-3">
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#A6B5BC]">
-                    <Radio className="h-3.5 w-3.5 text-[#24C6A5]" />
+                <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-3">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
+                    <Radio className="h-3.5 w-3.5 text-[#FAFAFA]" />
                     Duration
                   </div>
-                  <p className="mt-1 font-mono text-sm font-medium text-[#F0F5F5]">
+                  <p className="mt-1 font-mono text-sm font-medium text-[#FAFAFA]">
                     {Math.floor(elapsedSec / 60)}:
                     {String(elapsedSec % 60).padStart(2, "0")}
                   </p>
@@ -129,13 +128,13 @@ export default function LiveVoiceAgentPage() {
               </div>
 
               {errorMessage && (
-                <div className="flex items-start gap-3 rounded-lg border border-[#E05252]/40 bg-[#E05252]/10 p-3.5 text-xs text-[#F0F5F5]">
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-[#E05252] mt-0.5" />
+                <div className="flex items-start gap-3 rounded-lg border border-[#EF4444]/35 bg-[#EF4444]/10 p-3.5 text-xs text-[#FAFAFA]">
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-[#F87171] mt-0.5" />
                   <div className="space-y-1">
-                    <p className="font-medium text-[#E05252]">
+                    <p className="font-medium text-[#F87171]">
                       Voice Session Error
                     </p>
-                    <p className="text-[#A6B5BC]">{errorMessage}</p>
+                    <p className="text-[#A1A1AA]">{errorMessage}</p>
                   </div>
                 </div>
               )}

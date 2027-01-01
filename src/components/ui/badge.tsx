@@ -7,11 +7,11 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[#24C6A5]/15 text-[#24C6A5] border-[#24C6A5]/30",
-        secondary: "bg-[#202D38] text-[#A6B5BC] border-[#283745]",
-        warning: "bg-[#E5A93B]/15 text-[#E5A93B] border-[#E5A93B]/30",
-        destructive: "bg-[#E05252]/15 text-[#E05252] border-[#E05252]/30",
-        info: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+        default: "bg-[#22C55E]/12 text-[#4ADE80] border-[#22C55E]/25",
+        secondary: "bg-[#18181C] text-[#A1A1AA] border-[#27272A]",
+        warning: "bg-[#F59E0B]/12 text-[#FBBF24] border-[#F59E0B]/25",
+        destructive: "bg-[#EF4444]/12 text-[#F87171] border-[#EF4444]/25",
+        info: "bg-[#FAFAFA]/10 text-[#E4E4E7] border-[#3F3F46]",
       },
     },
     defaultVariants: {

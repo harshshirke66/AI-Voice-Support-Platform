@@ -100,10 +100,10 @@ export default function HandoffsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-[#F0F5F5]">
+        <h1 className="text-xl font-semibold tracking-tight text-[#FAFAFA]">
           Human Handoff Management
         </h1>
-        <p className="mt-1 text-sm text-[#A6B5BC]">
+        <p className="mt-1 text-sm text-[#A1A1AA]">
           Escalated support cases triggered by damaged products, explicit customer requests, or unsupported policy queries.
         </p>
       </div>
@@ -116,11 +116,11 @@ export default function HandoffsPage() {
       ) : handoffs.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-14 text-center">
-            <UserCheck className="h-7 w-7 text-[#788890]" />
-            <p className="mt-2 text-sm font-medium text-[#F0F5F5]">
+            <UserCheck className="h-7 w-7 text-[#71717A]" />
+            <p className="mt-2 text-sm font-medium text-[#FAFAFA]">
               No human handoffs recorded yet
             </p>
-            <p className="mt-1 text-xs text-[#A6B5BC] max-w-md">
+            <p className="mt-1 text-xs text-[#A1A1AA] max-w-md">
               When Aria invokes transfer_to_human during a call, the escalated ticket and summary appear here.
             </p>
           </CardContent>
@@ -171,11 +171,11 @@ export default function HandoffsPage() {
               </CardHeader>
 
               <CardContent className="space-y-3">
-                <div className="rounded-lg border border-[#283745] bg-[#101820] p-3 text-sm text-[#F0F5F5]">
+                <div className="rounded-lg border border-[#27272A] bg-[#09090B] p-3 text-sm text-[#FAFAFA]">
                   {h.summary}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A6B5BC]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A1A1AA]">
                   <div>
                     {h.order ? (
                       <span>
@@ -189,7 +189,7 @@ export default function HandoffsPage() {
                   {h.callId && (
                     <Link
                       href={`/calls/${h.callId}`}
-                      className="inline-flex items-center gap-1 text-[#24C6A5] hover:underline"
+                      className="inline-flex items-center gap-1 text-[#FAFAFA] hover:underline"
                     >
                       View Call Transcript
                       <ArrowUpRight className="h-3.5 w-3.5" />

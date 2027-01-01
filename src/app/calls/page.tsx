@@ -109,10 +109,10 @@ export default function CallHistoryPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-[#F0F5F5]">
+        <h1 className="text-xl font-semibold tracking-tight text-[#FAFAFA]">
           Call History
         </h1>
-        <p className="mt-1 text-sm text-[#A6B5BC]">
+        <p className="mt-1 text-sm text-[#A1A1AA]">
           Persisted voice support sessions, verification states, tool executions, and transcripts.
         </p>
       </div>
@@ -122,7 +122,7 @@ export default function CallHistoryPage() {
         <CardContent className="pt-5">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="relative lg:col-span-2">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#788890]" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#71717A]" />
               <Input
                 value={search}
                 onChange={(e) => {
@@ -212,12 +212,12 @@ export default function CallHistoryPage() {
               <Skeleton className="h-14 w-full" />
             </div>
           ) : calls.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#283745] bg-[#101820] py-14 text-center px-4">
-              <PhoneCall className="h-7 w-7 text-[#788890]" />
-              <p className="mt-2 text-sm font-medium text-[#F0F5F5]">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#27272A] bg-[#09090B] py-14 text-center px-4">
+              <PhoneCall className="h-7 w-7 text-[#71717A]" />
+              <p className="mt-2 text-sm font-medium text-[#FAFAFA]">
                 No call records match your filters
               </p>
-              <p className="mt-1 text-xs text-[#A6B5BC]">
+              <p className="mt-1 text-xs text-[#A1A1AA]">
                 Start a conversation in Live Voice Agent to generate persisted call logs.
               </p>
             </div>
@@ -225,7 +225,7 @@ export default function CallHistoryPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#283745] text-xs text-[#A6B5BC]">
+                  <tr className="border-b border-[#27272A] text-xs text-[#A1A1AA]">
                     <th className="pb-3 font-medium">Call / Date</th>
                     <th className="pb-3 font-medium">Intent</th>
                     <th className="pb-3 font-medium">Order</th>
@@ -236,17 +236,17 @@ export default function CallHistoryPage() {
                     <th className="pb-3 text-right font-medium">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#283745]">
+                <tbody className="divide-y divide-[#27272A]">
                   {calls.map((call) => (
                     <tr
                       key={call.id}
-                      className="hover:bg-[#202D38]/60 transition-colors"
+                      className="hover:bg-[#18181C]/60 transition-colors"
                     >
                       <td className="py-3.5 pr-4">
-                        <div className="font-mono text-xs text-[#F0F5F5]">
+                        <div className="font-mono text-xs text-[#FAFAFA]">
                           {call.id.slice(0, 10)}...
                         </div>
-                        <div className="text-xs text-[#A6B5BC]">
+                        <div className="text-xs text-[#A1A1AA]">
                           {formatDateTime(call.createdAt)}
                         </div>
                       </td>
@@ -255,17 +255,17 @@ export default function CallHistoryPage() {
                           {call.intent.replaceAll("_", " ")}
                         </Badge>
                       </td>
-                      <td className="py-3.5 pr-4 font-mono text-xs text-[#F0F5F5]">
+                      <td className="py-3.5 pr-4 font-mono text-xs text-[#FAFAFA]">
                         {call.orderCode ?? "—"}
                       </td>
                       <td className="py-3.5 pr-4">
                         {call.isVerified ? (
-                          <span className="inline-flex items-center gap-1 text-xs text-[#24C6A5]">
+                          <span className="inline-flex items-center gap-1 text-xs text-[#FAFAFA]">
                             <ShieldCheck className="h-3.5 w-3.5" />
                             Verified
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-xs text-[#788890]">
+                          <span className="inline-flex items-center gap-1 text-xs text-[#71717A]">
                             <ShieldAlert className="h-3.5 w-3.5" />
                             Unverified
                           </span>
@@ -278,19 +278,19 @@ export default function CallHistoryPage() {
                           {call.resolutionStatus.replaceAll("_", " ")}
                         </Badge>
                       </td>
-                      <td className="py-3.5 pr-4 text-xs text-[#A6B5BC]">
+                      <td className="py-3.5 pr-4 text-xs text-[#A1A1AA]">
                         {call.language}
                       </td>
-                      <td className="py-3.5 pr-4 text-xs font-mono text-[#A6B5BC]">
+                      <td className="py-3.5 pr-4 text-xs font-mono text-[#A1A1AA]">
                         <div>{formatDuration(call.durationSeconds)}</div>
-                        <div className="text-[11px] text-[#788890]">
+                        <div className="text-[11px] text-[#71717A]">
                           {call.avgLatencyMs ? `${call.avgLatencyMs}ms avg` : "—"}
                         </div>
                       </td>
                       <td className="py-3.5 text-right">
                         <Link
                           href={`/calls/${call.id}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#283745] bg-[#101820] px-2.5 py-1 text-xs font-medium text-[#24C6A5] hover:bg-[#202D38]"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-xs font-medium text-[#FAFAFA] hover:bg-[#18181C]"
                         >
                           Inspect
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -305,8 +305,8 @@ export default function CallHistoryPage() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="mt-4 flex items-center justify-between border-t border-[#283745] pt-4">
-              <span className="text-xs text-[#A6B5BC]">
+            <div className="mt-4 flex items-center justify-between border-t border-[#27272A] pt-4">
+              <span className="text-xs text-[#A1A1AA]">
                 Page {page} of {totalPages}
               </span>
               <div className="flex gap-2">

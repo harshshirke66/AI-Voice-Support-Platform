@@ -51,7 +51,7 @@ interface AnalyticsData {
   callsOverTime: Array<{ date: string; calls: number; resolved: number }>;
 }
 
-const PIE_COLORS = ["#24C6A5", "#38BDF8", "#E5A93B", "#A6B5BC"];
+const PIE_COLORS = ["#FAFAFA", "#A1A1AA", "#F59E0B", "#A1A1AA"];
 
 export default function OverviewDashboardPage() {
   const [data, setData] = useState<AnalyticsData | null>(null);
@@ -104,11 +104,11 @@ export default function OverviewDashboardPage() {
     return (
       <Card>
         <CardContent className="py-12 text-center space-y-3">
-          <AlertCircle className="mx-auto h-8 w-8 text-[#E05252]" />
-          <p className="text-sm font-medium text-[#F0F5F5]">
+          <AlertCircle className="mx-auto h-8 w-8 text-[#EF4444]" />
+          <p className="text-sm font-medium text-[#FAFAFA]">
             {error ?? "Unable to load dashboard analytics."}
           </p>
-          <p className="text-xs text-[#A6B5BC]">
+          <p className="text-xs text-[#A1A1AA]">
             Verify your PostgreSQL DATABASE_URL connection and run Prisma migrations.
           </p>
         </CardContent>
@@ -122,10 +122,10 @@ export default function OverviewDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#F0F5F5]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#FAFAFA]">
             Manager Overview Dashboard
           </h1>
-          <p className="mt-1 text-sm text-[#A6B5BC]">
+          <p className="mt-1 text-sm text-[#A1A1AA]">
             Real-time support analytics computed directly from persisted call and handoff records.
           </p>
         </div>
@@ -142,15 +142,15 @@ export default function OverviewDashboardPage() {
         <Card>
           <CardContent className="pt-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#A6B5BC]">
+              <span className="text-xs font-medium text-[#A1A1AA]">
                 Total Calls Handled
               </span>
-              <PhoneCall className="h-4 w-4 text-[#24C6A5]" />
+              <PhoneCall className="h-4 w-4 text-[#FAFAFA]" />
             </div>
-            <p className="mt-2 text-2xl font-semibold text-[#F0F5F5]">
+            <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
               {summary.totalCalls}
             </p>
-            <p className="mt-1 text-xs text-[#788890]">
+            <p className="mt-1 text-xs text-[#71717A]">
               {summary.avgLatencyMs !== null
                 ? `Avg response latency: ${summary.avgLatencyMs}ms`
                 : "No latency samples yet"}
@@ -161,18 +161,18 @@ export default function OverviewDashboardPage() {
         <Card>
           <CardContent className="pt-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#A6B5BC]">
+              <span className="text-xs font-medium text-[#A1A1AA]">
                 Resolved Calls
               </span>
-              <CheckCircle2 className="h-4 w-4 text-[#24C6A5]" />
+              <CheckCircle2 className="h-4 w-4 text-[#FAFAFA]" />
             </div>
-            <p className="mt-2 text-2xl font-semibold text-[#F0F5F5]">
+            <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
               {summary.resolvedCalls}{" "}
-              <span className="text-sm font-medium text-[#24C6A5]">
+              <span className="text-sm font-medium text-[#FAFAFA]">
                 ({summary.resolutionRate}%)
               </span>
             </p>
-            <p className="mt-1 text-xs text-[#788890]">
+            <p className="mt-1 text-xs text-[#71717A]">
               Resolution percentage across all calls
             </p>
           </CardContent>
@@ -181,15 +181,15 @@ export default function OverviewDashboardPage() {
         <Card>
           <CardContent className="pt-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#A6B5BC]">
+              <span className="text-xs font-medium text-[#A1A1AA]">
                 Calls Requiring Follow-up
               </span>
-              <AlertCircle className="h-4 w-4 text-[#E5A93B]" />
+              <AlertCircle className="h-4 w-4 text-[#F59E0B]" />
             </div>
-            <p className="mt-2 text-2xl font-semibold text-[#F0F5F5]">
+            <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
               {summary.followUpCalls}
             </p>
-            <p className="mt-1 text-xs text-[#788890]">
+            <p className="mt-1 text-xs text-[#71717A]">
               Pending follow-up or escalated
             </p>
           </CardContent>
@@ -198,19 +198,19 @@ export default function OverviewDashboardPage() {
         <Card>
           <CardContent className="pt-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#A6B5BC]">
+              <span className="text-xs font-medium text-[#A1A1AA]">
                 Human Handoffs
               </span>
-              <UserCheck className="h-4 w-4 text-[#E5A93B]" />
+              <UserCheck className="h-4 w-4 text-[#F59E0B]" />
             </div>
-            <p className="mt-2 text-2xl font-semibold text-[#F0F5F5]">
+            <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
               {summary.handoffTotal}
             </p>
-            <div className="mt-1 flex items-center justify-between text-xs text-[#788890]">
+            <div className="mt-1 flex items-center justify-between text-xs text-[#71717A]">
               <span>{summary.openHandoffs} open tickets</span>
               <Link
                 href="/handoffs"
-                className="inline-flex items-center gap-0.5 text-[#24C6A5] hover:underline"
+                className="inline-flex items-center gap-0.5 text-[#FAFAFA] hover:underline"
               >
                 Manage
                 <ArrowRight className="h-3 w-3" />
@@ -231,12 +231,12 @@ export default function OverviewDashboardPage() {
           </CardHeader>
           <CardContent>
             {callsOverTime.length === 0 ? (
-              <div className="flex h-64 flex-col items-center justify-center rounded-lg border border-dashed border-[#283745] bg-[#101820] text-center px-4">
-                <BarChart3 className="h-6 w-6 text-[#788890]" />
-                <p className="mt-2 text-sm font-medium text-[#F0F5F5]">
+              <div className="flex h-64 flex-col items-center justify-center rounded-lg border border-dashed border-[#27272A] bg-[#09090B] text-center px-4">
+                <BarChart3 className="h-6 w-6 text-[#71717A]" />
+                <p className="mt-2 text-sm font-medium text-[#FAFAFA]">
                   No call history yet
                 </p>
-                <p className="mt-1 text-xs text-[#A6B5BC]">
+                <p className="mt-1 text-xs text-[#A1A1AA]">
                   Complete a voice call in Live Voice Agent to populate time-series metrics.
                 </p>
               </div>
@@ -244,29 +244,29 @@ export default function OverviewDashboardPage() {
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={callsOverTime}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#283745" />
-                    <XAxis dataKey="date" stroke="#A6B5BC" fontSize={12} />
-                    <YAxis stroke="#A6B5BC" fontSize={12} allowDecimals={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
+                    <XAxis dataKey="date" stroke="#A1A1AA" fontSize={12} />
+                    <YAxis stroke="#A1A1AA" fontSize={12} allowDecimals={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#17232E",
-                        borderColor: "#283745",
-                        color: "#F0F5F5",
+                        backgroundColor: "#111114",
+                        borderColor: "#27272A",
+                        color: "#FAFAFA",
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="calls"
-                      stroke="#24C6A5"
-                      fill="#24C6A5"
+                      stroke="#FAFAFA"
+                      fill="#FAFAFA"
                       fillOpacity={0.2}
                       name="Total Calls"
                     />
                     <Area
                       type="monotone"
                       dataKey="resolved"
-                      stroke="#38BDF8"
-                      fill="#38BDF8"
+                      stroke="#A1A1AA"
+                      fill="#A1A1AA"
                       fillOpacity={0.15}
                       name="Resolved"
                     />
@@ -286,11 +286,11 @@ export default function OverviewDashboardPage() {
           </CardHeader>
           <CardContent>
             {languageDistribution.length === 0 ? (
-              <div className="flex h-64 flex-col items-center justify-center rounded-lg border border-dashed border-[#283745] bg-[#101820] text-center px-4">
-                <p className="text-sm font-medium text-[#F0F5F5]">
+              <div className="flex h-64 flex-col items-center justify-center rounded-lg border border-dashed border-[#27272A] bg-[#09090B] text-center px-4">
+                <p className="text-sm font-medium text-[#FAFAFA]">
                   No language data yet
                 </p>
-                <p className="mt-1 text-xs text-[#A6B5BC]">
+                <p className="mt-1 text-xs text-[#A1A1AA]">
                   Language distribution appears once calls are recorded.
                 </p>
               </div>
@@ -317,9 +317,9 @@ export default function OverviewDashboardPage() {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#17232E",
-                        borderColor: "#283745",
-                        color: "#F0F5F5",
+                        backgroundColor: "#111114",
+                        borderColor: "#27272A",
+                        color: "#FAFAFA",
                       }}
                     />
                   </PieChart>
@@ -338,8 +338,8 @@ export default function OverviewDashboardPage() {
           </CardHeader>
           <CardContent>
             {topReasons.length === 0 ? (
-              <div className="flex h-52 flex-col items-center justify-center rounded-lg border border-dashed border-[#283745] bg-[#101820] text-center px-4">
-                <p className="text-sm font-medium text-[#F0F5F5]">
+              <div className="flex h-52 flex-col items-center justify-center rounded-lg border border-dashed border-[#27272A] bg-[#09090B] text-center px-4">
+                <p className="text-sm font-medium text-[#FAFAFA]">
                   No customer intent data recorded yet
                 </p>
               </div>
@@ -347,19 +347,19 @@ export default function OverviewDashboardPage() {
               <div className="h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={topReasons}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#283745" />
-                    <XAxis dataKey="label" stroke="#A6B5BC" fontSize={12} />
-                    <YAxis stroke="#A6B5BC" fontSize={12} allowDecimals={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
+                    <XAxis dataKey="label" stroke="#A1A1AA" fontSize={12} />
+                    <YAxis stroke="#A1A1AA" fontSize={12} allowDecimals={false} />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#17232E",
-                        borderColor: "#283745",
-                        color: "#F0F5F5",
+                        backgroundColor: "#111114",
+                        borderColor: "#27272A",
+                        color: "#FAFAFA",
                       }}
                     />
                     <Bar
                       dataKey="count"
-                      fill="#24C6A5"
+                      fill="#FAFAFA"
                       radius={[6, 6, 0, 0]}
                       name="Calls"
                     />

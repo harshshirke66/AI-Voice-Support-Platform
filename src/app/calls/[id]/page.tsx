@@ -116,12 +116,12 @@ export default function CallDetailsPage() {
     return (
       <Card>
         <CardContent className="py-12 text-center">
-          <p className="text-base font-medium text-[#F0F5F5]">
+          <p className="text-base font-medium text-[#FAFAFA]">
             Call record not found
           </p>
           <Link
             href="/calls"
-            className="mt-3 inline-flex items-center gap-1 text-sm text-[#24C6A5] hover:underline"
+            className="mt-3 inline-flex items-center gap-1 text-sm text-[#FAFAFA] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Call History
@@ -137,15 +137,15 @@ export default function CallDetailsPage() {
         <div>
           <Link
             href="/calls"
-            className="inline-flex items-center gap-1.5 text-xs text-[#A6B5BC] hover:text-[#24C6A5] mb-2"
+            className="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] hover:text-[#FAFAFA] mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Call History
           </Link>
-          <h1 className="text-xl font-semibold tracking-tight text-[#F0F5F5] font-mono">
+          <h1 className="text-xl font-semibold tracking-tight text-[#FAFAFA] font-mono">
             Call {call.id}
           </h1>
-          <p className="mt-1 text-xs text-[#A6B5BC]">
+          <p className="mt-1 text-xs text-[#A1A1AA]">
             Started {formatDateTime(call.startedAt)}
             {call.endedAt ? ` • Ended ${formatDateTime(call.endedAt)}` : ""}
           </p>
@@ -161,15 +161,15 @@ export default function CallDetailsPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardContent className="pt-4">
-            <div className="flex items-center gap-1.5 text-xs text-[#A6B5BC]">
+            <div className="flex items-center gap-1.5 text-xs text-[#A1A1AA]">
               {call.isVerified ? (
-                <ShieldCheck className="h-4 w-4 text-[#24C6A5]" />
+                <ShieldCheck className="h-4 w-4 text-[#FAFAFA]" />
               ) : (
-                <ShieldAlert className="h-4 w-4 text-[#788890]" />
+                <ShieldAlert className="h-4 w-4 text-[#71717A]" />
               )}
               Verification & Order
             </div>
-            <p className="mt-1.5 text-sm font-semibold text-[#F0F5F5]">
+            <p className="mt-1.5 text-sm font-semibold text-[#FAFAFA]">
               {call.isVerified ? "Verified" : "Unverified"}
               {call.orderCode ? ` • ${call.orderCode}` : ""}
             </p>
@@ -178,11 +178,11 @@ export default function CallDetailsPage() {
 
         <Card>
           <CardContent className="pt-4">
-            <div className="flex items-center gap-1.5 text-xs text-[#A6B5BC]">
-              <Globe className="h-4 w-4 text-[#24C6A5]" />
+            <div className="flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+              <Globe className="h-4 w-4 text-[#FAFAFA]" />
               Language
             </div>
-            <p className="mt-1.5 text-sm font-semibold text-[#F0F5F5]">
+            <p className="mt-1.5 text-sm font-semibold text-[#FAFAFA]">
               {call.detectedLanguage || call.language}
             </p>
           </CardContent>
@@ -190,11 +190,11 @@ export default function CallDetailsPage() {
 
         <Card>
           <CardContent className="pt-4">
-            <div className="flex items-center gap-1.5 text-xs text-[#A6B5BC]">
-              <Clock className="h-4 w-4 text-[#24C6A5]" />
+            <div className="flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+              <Clock className="h-4 w-4 text-[#FAFAFA]" />
               Duration & Avg Latency
             </div>
-            <p className="mt-1.5 font-mono text-sm font-semibold text-[#F0F5F5]">
+            <p className="mt-1.5 font-mono text-sm font-semibold text-[#FAFAFA]">
               {formatDuration(call.durationSeconds)} •{" "}
               {call.avgLatencyMs ? `${call.avgLatencyMs}ms` : "—"}
             </p>
@@ -203,11 +203,11 @@ export default function CallDetailsPage() {
 
         <Card>
           <CardContent className="pt-4">
-            <div className="flex items-center gap-1.5 text-xs text-[#A6B5BC]">
-              <Wrench className="h-4 w-4 text-[#24C6A5]" />
+            <div className="flex items-center gap-1.5 text-xs text-[#A1A1AA]">
+              <Wrench className="h-4 w-4 text-[#FAFAFA]" />
               Tools & Handoff
             </div>
-            <p className="mt-1.5 text-sm font-semibold text-[#F0F5F5]">
+            <p className="mt-1.5 text-sm font-semibold text-[#FAFAFA]">
               {call.toolsUsed.length > 0 ? call.toolsUsed.join(", ") : "None"}
               {call.handoffTriggered ? " • Escalated" : ""}
             </p>
@@ -226,7 +226,7 @@ export default function CallDetailsPage() {
           </CardHeader>
           <CardContent>
             {call.transcripts.length === 0 ? (
-              <p className="text-sm text-[#A6B5BC]">
+              <p className="text-sm text-[#A1A1AA]">
                 No transcript messages were recorded for this call.
               </p>
             ) : (
@@ -237,8 +237,8 @@ export default function CallDetailsPage() {
                     className={cn(
                       "rounded-lg border p-3 text-sm",
                       msg.role === "USER"
-                        ? "border-[#283745] bg-[#202D38]"
-                        : "border-[#24C6A5]/25 bg-[#101820]"
+                        ? "border-[#27272A] bg-[#18181C]"
+                        : "border-[#FAFAFA]/25 bg-[#09090B]"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
@@ -247,16 +247,16 @@ export default function CallDetailsPage() {
                       >
                         {msg.role === "USER" ? "Customer" : msg.role}
                       </Badge>
-                      <div className="flex items-center gap-2 text-[11px] font-mono text-[#788890]">
+                      <div className="flex items-center gap-2 text-[11px] font-mono text-[#71717A]">
                         {msg.latencyMs !== null && (
-                          <span className="text-[#24C6A5]">
+                          <span className="text-[#FAFAFA]">
                             {msg.latencyMs}ms
                           </span>
                         )}
                         <span>{formatDateTime(msg.timestamp)}</span>
                       </div>
                     </div>
-                    <p className="text-[#F0F5F5] leading-relaxed">
+                    <p className="text-[#FAFAFA] leading-relaxed">
                       {msg.content}
                     </p>
                   </div>
@@ -273,7 +273,7 @@ export default function CallDetailsPage() {
               <CardTitle>Call Summary</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-[#A6B5BC] leading-relaxed">
+              <p className="text-sm text-[#A1A1AA] leading-relaxed">
                 {call.summary || "No summary available for this call."}
               </p>
             </CardContent>
@@ -283,7 +283,7 @@ export default function CallDetailsPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <UserCheck className="h-4 w-4 text-[#E5A93B]" />
+                  <UserCheck className="h-4 w-4 text-[#F59E0B]" />
                   <CardTitle>Human Handoff</CardTitle>
                 </div>
               </CardHeader>
@@ -291,15 +291,15 @@ export default function CallDetailsPage() {
                 {call.handoffs.map((h) => (
                   <div
                     key={h.id}
-                    className="rounded-lg border border-[#283745] bg-[#101820] p-3 text-xs space-y-1"
+                    className="rounded-lg border border-[#27272A] bg-[#09090B] p-3 text-xs space-y-1"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-medium text-[#F0F5F5]">
+                      <span className="font-medium text-[#FAFAFA]">
                         {h.reason}
                       </span>
                       <Badge variant="warning">{h.status}</Badge>
                     </div>
-                    <p className="text-[#A6B5BC]">{h.summary}</p>
+                    <p className="text-[#A1A1AA]">{h.summary}</p>
                   </div>
                 ))}
               </CardContent>
@@ -312,7 +312,7 @@ export default function CallDetailsPage() {
                 <CardTitle>Voice Settings Used</CardTitle>
               </CardHeader>
               <CardContent>
-                <pre className="overflow-x-auto rounded-lg border border-[#283745] bg-[#101820] p-3 text-xs font-mono text-[#A6B5BC]">
+                <pre className="overflow-x-auto rounded-lg border border-[#27272A] bg-[#09090B] p-3 text-xs font-mono text-[#A1A1AA]">
                   {JSON.stringify(call.voiceSettingsSnapshot, null, 2)}
                 </pre>
               </CardContent>

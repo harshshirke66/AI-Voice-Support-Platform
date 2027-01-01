@@ -80,7 +80,7 @@ export function DemoHelperPanel() {
       <CardHeader className="flex flex-row items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Database className="h-4 w-4 text-[#24C6A5]" />
+            <Database className="h-4 w-4 text-[#FAFAFA]" />
             <CardTitle>Demo Test Orders</CardTitle>
           </div>
           <CardDescription>
@@ -110,7 +110,7 @@ export function DemoHelperPanel() {
             <Skeleton className="h-12 w-full" />
           </div>
         ) : orders.length === 0 ? (
-          <p className="text-xs text-[#A6B5BC]">
+          <p className="text-xs text-[#A1A1AA]">
             No orders found in database. Click &ldquo;Reset Demo Data&rdquo; to seed sample orders.
           </p>
         ) : (
@@ -118,26 +118,26 @@ export function DemoHelperPanel() {
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="flex flex-col gap-1.5 rounded-lg border border-[#283745] bg-[#101820] p-3 text-xs"
+                className="flex flex-col gap-1.5 rounded-lg border border-[#27272A] bg-[#09090B] p-3 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-semibold text-[#F0F5F5]">
+                    <span className="font-mono font-semibold text-[#FAFAFA]">
                       {order.orderId}
                     </span>
-                    <span className="text-[#A6B5BC]">{order.customerName}</span>
+                    <span className="text-[#A1A1AA]">{order.customerName}</span>
                   </div>
                   <Badge variant={getStatusVariant(order.status)}>
                     {order.status.replaceAll("_", " ")}
                   </Badge>
                 </div>
-                <div className="flex items-center justify-between text-[#A6B5BC]">
+                <div className="flex items-center justify-between text-[#A1A1AA]">
                   <span className="truncate">{order.itemName}</span>
-                  <span className="font-medium text-[#F0F5F5]">
+                  <span className="font-medium text-[#FAFAFA]">
                     {formatCurrencyInr(order.valueInr)} • {order.paymentMethod}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-[#24C6A5]">
+                <div className="flex items-center gap-1.5 text-[11px] text-[#FAFAFA]">
                   <KeyRound className="h-3 w-3" />
                   <span>Phone last 4:</span>
                   <span className="font-mono font-semibold">{order.phoneLastFour}</span>

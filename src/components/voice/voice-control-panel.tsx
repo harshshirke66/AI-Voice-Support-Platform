@@ -293,7 +293,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
               <div className="flex items-center gap-2">
                 <label
                   htmlFor="voice-speed"
-                  className="text-sm font-medium text-[#F0F5F5]"
+                  className="text-sm font-medium text-[#FAFAFA]"
                 >
                   Speaking Speed
                 </label>
@@ -302,7 +302,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
                   Applies from next call
                 </Badge>
               </div>
-              <span className="font-mono text-sm font-semibold text-[#24C6A5]">
+              <span className="font-mono text-sm font-semibold text-[#FAFAFA]">
                 {settings.speed.toFixed(2)}x
               </span>
             </div>
@@ -316,9 +316,9 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
               onChange={(e) =>
                 setSettings({ ...settings, speed: Number(e.target.value) })
               }
-              className="w-full accent-[#24C6A5] cursor-pointer"
+              className="w-full accent-[#FAFAFA] cursor-pointer"
             />
-            <div className="flex justify-between text-[11px] text-[#788890]">
+            <div className="flex justify-between text-[11px] text-[#71717A]">
               <span>0.70x (Slower)</span>
               <span>1.00x (Normal)</span>
               <span>1.30x (Faster)</span>
@@ -328,7 +328,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
           {/* Tone Selection */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-[#F0F5F5]">
+              <span className="text-sm font-medium text-[#FAFAFA]">
                 Conversational Tone
               </span>
               {isCallActive && (
@@ -348,17 +348,17 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
                     className={cn(
                       "rounded-lg border p-3 text-left transition-colors cursor-pointer",
                       selected
-                        ? "border-[#24C6A5] bg-[#24C6A5]/10"
-                        : "border-[#283745] bg-[#101820] hover:bg-[#202D38]"
+                        ? "border-[#FAFAFA] bg-[#FAFAFA]/10"
+                        : "border-[#27272A] bg-[#09090B] hover:bg-[#18181C]"
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-[#F0F5F5]">
+                      <span className="text-sm font-medium text-[#FAFAFA]">
                         {t.label}
                       </span>
-                      {selected && <Check className="h-4 w-4 text-[#24C6A5]" />}
+                      {selected && <Check className="h-4 w-4 text-[#FAFAFA]" />}
                     </div>
-                    <p className="mt-1 text-xs text-[#A6B5BC]">{t.desc}</p>
+                    <p className="mt-1 text-xs text-[#A1A1AA]">{t.desc}</p>
                   </button>
                 );
               })}
@@ -368,7 +368,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
           {/* Voice Selection + Preview */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-[#F0F5F5]">
+              <span className="text-sm font-medium text-[#FAFAFA]">
                 Voice Profile
               </span>
               <Badge variant="secondary" className="gap-1 text-[11px]">
@@ -386,8 +386,8 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
                     className={cn(
                       "flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border p-3 transition-colors",
                       selected
-                        ? "border-[#24C6A5] bg-[#24C6A5]/10"
-                        : "border-[#283745] bg-[#101820]"
+                        ? "border-[#FAFAFA] bg-[#FAFAFA]/10"
+                        : "border-[#27272A] bg-[#09090B]"
                     )}
                   >
                     <button
@@ -398,7 +398,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
                       className="flex-1 text-left cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-[#F0F5F5]">
+                        <span className="text-sm font-medium text-[#FAFAFA]">
                           {voice.label}
                         </span>
                         {selected && (
@@ -407,7 +407,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
                           </Badge>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs text-[#A6B5BC]">
+                      <p className="mt-0.5 text-xs text-[#A1A1AA]">
                         {voice.description}
                       </p>
                     </button>
@@ -435,7 +435,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#F0F5F5]">
+                <span className="text-sm font-medium text-[#FAFAFA]">
                   Language Mode
                 </span>
                 {isCallActive && (
@@ -455,8 +455,8 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
                     className={cn(
                       "rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer",
                       settings.language === lang.value
-                        ? "border-[#24C6A5] bg-[#24C6A5]/12 text-[#24C6A5]"
-                        : "border-[#283745] bg-[#101820] text-[#A6B5BC] hover:bg-[#202D38]"
+                        ? "border-[#FAFAFA] bg-[#FAFAFA]/12 text-[#FAFAFA]"
+                        : "border-[#27272A] bg-[#09090B] text-[#A1A1AA] hover:bg-[#18181C]"
                     )}
                   >
                     {lang.label}
@@ -467,7 +467,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-[#F0F5F5]">
+                <span className="text-sm font-medium text-[#FAFAFA]">
                   Reply Length
                 </span>
                 {isCallActive && (
@@ -487,14 +487,14 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
                     className={cn(
                       "rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer",
                       settings.replyLength === len.value
-                        ? "border-[#24C6A5] bg-[#24C6A5]/12"
-                        : "border-[#283745] bg-[#101820] hover:bg-[#202D38]"
+                        ? "border-[#FAFAFA] bg-[#FAFAFA]/12"
+                        : "border-[#27272A] bg-[#09090B] hover:bg-[#18181C]"
                     )}
                   >
-                    <div className="text-xs font-medium text-[#F0F5F5]">
+                    <div className="text-xs font-medium text-[#FAFAFA]">
                       {len.label}
                     </div>
-                    <div className="text-[11px] text-[#A6B5BC]">{len.desc}</div>
+                    <div className="text-[11px] text-[#A1A1AA]">{len.desc}</div>
                   </button>
                 ))}
               </div>
@@ -506,11 +506,11 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="custom-instructions"
-                className="text-sm font-medium text-[#F0F5F5]"
+                className="text-sm font-medium text-[#FAFAFA]"
               >
                 Manager Custom Instructions
               </label>
-              <span className="inline-flex items-center gap-1 text-[11px] text-[#24C6A5]">
+              <span className="inline-flex items-center gap-1 text-[11px] text-[#FAFAFA]">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Cannot override brand policies
               </span>
@@ -527,7 +527,7 @@ export function VoiceControlPanel({ compact = false }: { compact?: boolean }) {
           </div>
 
           {/* Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#283745]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#27272A]">
             <Button
               type="button"
               variant="outline"
