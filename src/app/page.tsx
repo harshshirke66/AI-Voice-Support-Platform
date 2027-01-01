@@ -140,85 +140,107 @@ export default function OverviewDashboardPage() {
 
       {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card>
-          <CardContent className="pt-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#A1A1AA]">
-                Total Calls Handled
-              </span>
-              <PhoneCall className="h-4 w-4 text-[#FAFAFA]" />
-            </div>
-            <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
-              {summary.totalCalls}
-            </p>
-            <p className="mt-1 text-xs text-[#71717A]">
-              {summary.avgLatencyMs !== null
-                ? `Avg response latency: ${summary.avgLatencyMs}ms`
-                : "No latency samples yet"}
-            </p>
-          </CardContent>
-        </Card>
+        <Link href="/calls" className="block group">
+          <Card className="h-full transition-colors group-hover:border-[#3F3F46] group-hover:bg-[#18181C]/60">
+            <CardContent className="pt-5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-[#A1A1AA]">
+                  Total Calls Handled
+                </span>
+                <PhoneCall className="h-4 w-4 text-[#FAFAFA]" />
+              </div>
+              <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
+                {summary.totalCalls}
+              </p>
+              <div className="mt-1 flex items-center justify-between text-xs text-[#71717A]">
+                <span>
+                  {summary.avgLatencyMs !== null
+                    ? `Avg latency: ${summary.avgLatencyMs}ms`
+                    : "No latency samples yet"}
+                </span>
+                <span className="inline-flex items-center gap-0.5 text-[#A1A1AA] group-hover:text-[#FAFAFA]">
+                  View
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
 
-        <Card>
-          <CardContent className="pt-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#A1A1AA]">
-                Resolved Calls
-              </span>
-              <CheckCircle2 className="h-4 w-4 text-[#FAFAFA]" />
-            </div>
-            <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
-              {summary.resolvedCalls}{" "}
-              <span className="text-sm font-medium text-[#FAFAFA]">
-                ({summary.resolutionRate}%)
-              </span>
-            </p>
-            <p className="mt-1 text-xs text-[#71717A]">
-              Resolution percentage across all calls
-            </p>
-          </CardContent>
-        </Card>
+        <Link href="/calls?resolutionStatus=RESOLVED" className="block group">
+          <Card className="h-full transition-colors group-hover:border-[#3F3F46] group-hover:bg-[#18181C]/60">
+            <CardContent className="pt-5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-[#A1A1AA]">
+                  Resolved Calls
+                </span>
+                <CheckCircle2 className="h-4 w-4 text-[#4ADE80]" />
+              </div>
+              <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
+                {summary.resolvedCalls}{" "}
+                <span className="text-sm font-medium text-[#4ADE80]">
+                  ({summary.resolutionRate}%)
+                </span>
+              </p>
+              <div className="mt-1 flex items-center justify-between text-xs text-[#71717A]">
+                <span>Resolution rate across calls</span>
+                <span className="inline-flex items-center gap-0.5 text-[#A1A1AA] group-hover:text-[#FAFAFA]">
+                  Filter
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
 
-        <Card>
-          <CardContent className="pt-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#A1A1AA]">
-                Calls Requiring Follow-up
-              </span>
-              <AlertCircle className="h-4 w-4 text-[#F59E0B]" />
-            </div>
-            <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
-              {summary.followUpCalls}
-            </p>
-            <p className="mt-1 text-xs text-[#71717A]">
-              Pending follow-up or escalated
-            </p>
-          </CardContent>
-        </Card>
+        <Link
+          href="/calls?resolutionStatus=PENDING_FOLLOW_UP"
+          className="block group"
+        >
+          <Card className="h-full transition-colors group-hover:border-[#3F3F46] group-hover:bg-[#18181C]/60">
+            <CardContent className="pt-5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-[#A1A1AA]">
+                  Calls Requiring Follow-up
+                </span>
+                <AlertCircle className="h-4 w-4 text-[#F59E0B]" />
+              </div>
+              <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
+                {summary.followUpCalls}
+              </p>
+              <div className="mt-1 flex items-center justify-between text-xs text-[#71717A]">
+                <span>Pending follow-up or escalated</span>
+                <span className="inline-flex items-center gap-0.5 text-[#A1A1AA] group-hover:text-[#FAFAFA]">
+                  Filter
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
 
-        <Card>
-          <CardContent className="pt-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#A1A1AA]">
-                Human Handoffs
-              </span>
-              <UserCheck className="h-4 w-4 text-[#F59E0B]" />
-            </div>
-            <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
-              {summary.handoffTotal}
-            </p>
-            <div className="mt-1 flex items-center justify-between text-xs text-[#71717A]">
-              <span>{summary.openHandoffs} open tickets</span>
-              <Link
-                href="/handoffs"
-                className="inline-flex items-center gap-0.5 text-[#FAFAFA] hover:underline"
-              >
-                Manage
-                <ArrowRight className="h-3 w-3" />
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
+        <Link href="/handoffs" className="block group">
+          <Card className="h-full transition-colors group-hover:border-[#3F3F46] group-hover:bg-[#18181C]/60">
+            <CardContent className="pt-5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-[#A1A1AA]">
+                  Human Handoffs
+                </span>
+                <UserCheck className="h-4 w-4 text-[#F59E0B]" />
+              </div>
+              <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
+                {summary.handoffTotal}
+              </p>
+              <div className="mt-1 flex items-center justify-between text-xs text-[#71717A]">
+                <span>{summary.openHandoffs} open tickets</span>
+                <span className="inline-flex items-center gap-0.5 text-[#A1A1AA] group-hover:text-[#FAFAFA]">
+                  Manage
+                  <ArrowRight className="h-3 w-3" />
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
       </div>
 
       {/* Charts */}

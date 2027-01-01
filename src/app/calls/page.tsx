@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import {
   Search,
@@ -61,9 +62,12 @@ export default function CallHistoryPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
 
+  const searchParams = useSearchParams();
   const [search, setSearch] = useState("");
   const [intent, setIntent] = useState("");
-  const [resolutionStatus, setResolutionStatus] = useState("");
+  const [resolutionStatus, setResolutionStatus] = useState(
+    () => searchParams.get("resolutionStatus") ?? ""
+  );
   const [language, setLanguage] = useState("");
   const [sort, setSort] = useState<"newest" | "oldest">("newest");
 
