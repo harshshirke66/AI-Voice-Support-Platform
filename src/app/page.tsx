@@ -177,10 +177,7 @@ export default function OverviewDashboardPage() {
                 <CheckCircle2 className="h-4 w-4 text-[#4ADE80]" />
               </div>
               <p className="mt-2 text-2xl font-semibold text-[#FAFAFA]">
-                {summary.resolvedCalls}{" "}
-                <span className="text-sm font-medium text-[#4ADE80]">
-                  ({summary.resolutionRate}%)
-                </span>
+                {summary.resolvedCalls}
               </p>
               <div className="mt-1 flex items-center justify-between text-xs text-[#71717A]">
                 <span>Resolution rate across calls</span>
