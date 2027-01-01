@@ -489,7 +489,7 @@ The additional feature selected is **Option A — Manager Dashboard**.
 **Harsh Shirke**<br>
 Full Stack Developer | AI/ML Engineer
 
-[GitHub](https://github.com/YOUR_GITHUB_USERNAME) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/)
+[GitHub](https://github.com/harshshirke66) &nbsp;•&nbsp; [LinkedIn](https://www.linkedin.com/in/harsh-shirke-990a572b1/)
 
 <br><br>
 
